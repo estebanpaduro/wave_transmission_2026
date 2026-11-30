@@ -6,8 +6,7 @@ Working folder for the inverse problem of recovering a **main coefficient that j
 
 ```
 wave_transmission_2026/
-├── notes_carleman_transmission.tex   ← main document
-├── literature_review.tex             ← detailed bibliographic review
+├── notes_carleman_transmission.tex   ← main document (the single working document)
 ├── README.md
 ├── claude.md                         ← working instructions
 ├── changelog.md                      ← one entry per change
@@ -22,7 +21,7 @@ The folder is a git repository. Only the `.tex` sources, the Markdown files and 
 
 - **One manuscript file.** `notes_carleman_transmission.tex` is edited in place; there are no `_vN` copies. Milestones are git tags (`v0` = the state of 19 November 2026).
 - **Not tracked:** `archived/`, `references/`, every PDF (compile locally), LaTeX build files and editor backups. See `.gitignore`.
-- **Self-contained sources.** Both `.tex` files use an inline `thebibliography`, so they compile from a fresh clone without `references/`.
+- **Self-contained source.** The manuscript uses an inline `thebibliography`, so it compiles from a fresh clone without `references/`.
 - **Changelog.** `changelog.md` gets one short entry per change set (format in `claude.md`); commit messages carry the detail.
 - **Comparing versions.** `latexdiff-vc --git -r v0 notes_carleman_transmission.tex` produces a marked-up PDF of the changes since tag `v0`.
 
@@ -38,8 +37,8 @@ The folder is a git repository. Only the `.tex` sources, the Markdown files and 
 
 Orange boxes mark points that are still open. Citation convention: Baudouin–Imba–Mercado–Osses 2025 is cited with its published numbering, which is the same as arXiv 2409.06260v1. Baudouin–Mercado–Osses 2007 is cited with the journal numbering (the same as arXiv 0804.1709v1). Bellassoued–Yamamoto 2017 is cited with the Springer numbering.
 
-### `literature_review.tex` (9 pp.)
-A thematic review: foundations; transmission waves; the main coefficient with jumps; reconstruction; observability; other frameworks; regularity. Each section ends with its consequence for the note, and the review closes with a reading order. It contains more detail than the related-work section of the note.
+### Literature
+The related-work section of the note (§1.5) is the maintained literature survey. The former `literature_review.tex` (Nov 2026) is superseded and kept in `archived/`: its useful content (regularity references for P4, the link to Carleman-based reconstruction, verified bibliographic data) was merged into the note on 2026/11/30.
 
 ### `references/` (local only, not in git)
 | File | Content |
@@ -71,6 +70,7 @@ The note's grey source tags refer to these:
 - `03_manuscritos_transcritos/`: MS, LaTeX transcription of the 5 handwritten pages, plus the original scans in `escaneos/`. This is the only faithful record of what the handwritten pages say; the note has the corrected versions.
 - `04_documentos_tesis/`: DOC, the thesis registration form and summaries (2013).
 - `progress_report.tex/.pdf`: merged into §6 of the note.
+- `literature_review.tex`: superseded by the related-work section of the note (2026/11/30).
 
 Do not reuse the old state-of-the-art text in `01`/`02`: it partly translates the introduction of Baudouin–Mercado–Osses 2007.
 

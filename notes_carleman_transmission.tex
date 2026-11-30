@@ -56,7 +56,7 @@ wrong, or needs clarification are marked with \emph{editorial notes} (orange box
 Results labelled \emph{(2026)} were added in the November 2026 revision; relations to the literature are given in remarks.
 \end{abstract}
 
-\ednote{\textbf{Sources.} Each section cites in grey the draft it comes from (folder \texttt{carleman\_wave\_2026/}):
+\ednote{\textbf{Sources.} Each section cites in grey the draft it comes from (folder \texttt{archived/}):
 \texttt{N16} = \texttt{01\_notas\_2016} (consolidated 2016 notes); \texttt{T13} = \texttt{02\_borrador\_tesis\_2013} (2013 draft);
 \texttt{MS} = \texttt{03\_manuscritos\_transcritos} (handwritten pages); \texttt{DOC} = \texttt{04\_documentos\_tesis}.
 Orange boxes mark points that are still open; results marked \emph{(2026)} were added in the November 2026 revision.}
@@ -221,7 +221,7 @@ A Lipschitz estimate from a single measurement, with coefficients varying up to 
 \paragraph{Reconstruction and other frameworks.}
 Global Carleman estimates also lead to globally convergent reconstruction algorithms. Examples are the Carleman-based reconstruction (C-bRec) method for the potential \cite{BdBE2013,BdBE2017}, for the wave speed \cite{BdBEO2021} and on networks \cite{BdBCV2023},
 and Klibanov's convexification \cite{KlibanovLi2021}. One-parameter weights are preferable there for numerical reasons, which motivates \cite{BIMO2025}.
-Numerical unique continuation in media with jumps is studied in \cite{BurmanPreussBeeck2025}.
+Numerical unique continuation (variational data assimilation) for waves in a medium with a jump is studied in \cite{BurmanPreussBeeck2025}: the experiments suggest that the stability known for homogeneous media carries over, but the computations are much more demanding.
 With many measurements (the Dirichlet-to-Neumann map) and finitely many unknowns, conditional Lipschitz stability holds for piecewise constant wave speeds on known \cite{BdHFS2016} or unknown polyhedral \cite{BdHFV2015} partitions, following the approach of \cite{AlessandriniVessella2005}.
 Following \cite{KlibanovYamamoto2006}, Ma and Zhai \cite[Thm.~1.1]{MaZhai2026} recover simultaneously a smooth principal coefficient $p$ (in $H^2$) and the initial displacement (in $H^1$) of $\partial_t^2u-\Div(p\nabla u)=0$, with Lipschitz stability, from Dirichlet and Neumann data on the whole boundary. They need a structural inequality \cite[(1.5)]{MaZhai2026} between the two unknown differences, because both enter the same initial value of the differentiated equation. Geophysical motivation for discontinuous media is discussed in \cite{Stolk2000}.
 
@@ -384,7 +384,7 @@ $\nabla u_0\cdot\nabla\mu^{x_i}\ge c_0>0$ in $\Omega\setminus B_\varepsilon(x_i)
 
 \subsubsection*{P4. Regularity (Remark~\ref{rem:reg})}
 \emph{Statement (H4).} $\partial_t^ku_b$ is piecewise $W^{2,\infty}$ for $k\le3$, with a uniform bound $M_1$, and $f=a-b$ is piecewise $H^2$.
-\emph{Status:} not started; it will be assumed, as in \cite{BMO2007,BIMO2025,KlibanovYamamoto2006}. A proof would combine time regularity from energy estimates (with compatibility conditions on $u_0$) and elliptic transmission regularity in space. Effort: moderate.
+\emph{Status:} not started; it will be assumed, as in \cite{BMO2007,BIMO2025,KlibanovYamamoto2006}. A proof would combine time regularity from energy estimates (with compatibility conditions on $u_0$) and elliptic transmission regularity in space \cite{LiVogelius2000,LiNirenberg2003}. Effort: moderate.
 
 \subsubsection*{P5. Main target}
 \begin{conjecture}\label{conj:main}
@@ -400,6 +400,7 @@ Let $u_0$ be as in P3, $u_1=0$, with the same Dirichlet datum for both problems,
 \item \emph{Comparison with \cite{Riahi2015}.} The conjecture would give Lipschitz instead of H\"older stability, one measurement instead of two (if P3 holds globally), any $n\ge2$ instead of $\R^2$, and coefficients varying up to $\Gamma$ with unknown values there, at the price of a known ratio $a_1/a_2$ on $\Gamma$ (forced by the method, Theorem~\ref{thmC}).
 \item \emph{The norm.} The piecewise $H^1$ norm is the one obtained in the smooth case \cite[Thm.~5.8]{BellassouedYamamoto2017} and in \cite[Thm.~1.1]{Riahi2015}; \cite{KlibanovYamamoto2006} obtain $H^2$ with Cauchy data on the whole boundary.
 \item \emph{Weaker versions.} Without P2c the same argument gives a H\"older estimate; without a global P3 it gives the estimate with two measurements.
+\item \emph{Reconstruction.} The proof uses the one-parameter weight of \cite{BIMO2025}, so it is the kind of Lipschitz estimate on which the Carleman-based reconstruction method is built; for a smooth wave speed this is done in \cite{BdBEO2021}. A proof of the conjecture would therefore suggest a globally convergent algorithm for the jumping main coefficient, and a possible numerical companion to these notes.
 \end{enumerate}
 
 \subsubsection*{P6. Survey sections of the thesis}
@@ -1068,7 +1069,7 @@ $u_0$ must satisfy $\nabla u_0\cdot\nabla\mu^{x_i}\ge c_0$ outside $B_\varepsilo
 Inside $\Omega_1$, take $u_0$ close to $\mu^{x_2}$ near $x_1$ and to $\mu^{x_1}$ near $x_2$, and interpolate where $\nabla\mu^{x_1}\cdot\nabla\mu^{x_2}>0$ (a geometric check). Fallback: two measurements, one per weight, as in \cite{Riahi2015}, or several data $u_0^k$ with $\bigcap_k\{\nabla u_0^k\cdot\nabla\mu^{x_i}=0\}=\emptyset$, as in \cite[Cor.~5.1, (5.74)]{BellassouedYamamoto2017}.
 
 \noindent\textbf{P4 (regularity).} \emph{Option 1:} assume it, as \cite[Thm.~1.4]{BIMO2025} assumes $u\in H^1(0,T;L^\infty)$.
-\emph{Option 2:} prove it. The functions $\partial_t^ku$ solve the same transmission problem, so energy estimates (with compatibility conditions) give time regularity. At fixed $t$, elliptic transmission regularity for $\Div(a\nabla u)=\partial_t^2u-h$ gives space regularity. \textbf{Effort: moderate.}
+\emph{Option 2:} prove it. The functions $\partial_t^ku$ solve the same transmission problem, so energy estimates (with compatibility conditions) give time regularity. At fixed $t$, elliptic transmission regularity for $\Div(a\nabla u)=\partial_t^2u-h$ gives space regularity: for piecewise H\"older coefficients, Li and Vogelius \cite{LiVogelius2000} prove global $W^{1,\infty}$ and piecewise $C^{1,\alpha}$ estimates for divergence-form equations (extended to systems in \cite{LiNirenberg2003}), with constants independent of the size of the jump. Bootstrapping to piecewise $W^{2,\infty}$ needs the corresponding higher-order piecewise estimates and smoother interfaces. \textbf{Effort: moderate.}
 
 \subsection{Roadmap}
 \begin{enumerate}[nosep]
@@ -1128,7 +1129,7 @@ Conversely, if $u$ solves \eqref{eq:transmission}, the same computation read bac
 
 \begin{thebibliography}{99}\small
 
-\bibitem{AlessandriniVessella2005} G.~Alessandrini, S.~Vessella, Lipschitz stability for the inverse conductivity problem, \emph{Adv. in Appl. Math.} 35 (2005), 207--241. (To be checked.)
+\bibitem{AlessandriniVessella2005} G.~Alessandrini, S.~Vessella, Lipschitz stability for the inverse conductivity problem, \emph{Adv. in Appl. Math.} 35 (2005), 207--241.
 
 \bibitem{BIMO2025} L.~Baudouin, A.~Imba, A.~Mercado, A.~Osses, Lipschitz stability of an inverse problem of transmission waves with variable jumps,
 \emph{Inverse Problems} 41 (2025), 045007; arXiv:2409.06260.
@@ -1175,11 +1176,11 @@ Conversely, if $u$ solves \eqref{eq:transmission}, the same computation read bac
 \bibitem{BukhgeimKlibanov1981} A.~L.~Bukhgeim, M.~V.~Klibanov, Global uniqueness of a class of multidimensional inverse problems,
 \emph{Soviet Math. Dokl.} 24 (1982), 244--247.
 
-\bibitem{BurmanPreussBeeck2025} E.~Burman, J.~Preuss, T.~Beeck, Unique continuation for the wave equation in media with a jump discontinuity, arXiv:2509.13108 (2025). (Title to be checked.)
+\bibitem{BurmanPreussBeeck2025} E.~Burman, J.~Preuss, T.~van~Beeck, Variational data assimilation for the wave equation in heterogeneous media: numerical investigation of stability, arXiv:2509.13108 (2025).
 
 \bibitem{BDLR2024} N.~Burq, B.~Dehman, J.~Le~Rousseau, Measure propagation along a $C^0$-vector field and wave controllability on a rough compact manifold, \emph{Anal. PDE} 17 (2024), 2683--2717.
 
-\bibitem{CastroZuazua2002} C.~Castro, E.~Zuazua, Concentration and lack of observability of waves in highly heterogeneous media, \emph{Arch. Ration. Mech. Anal.} 164 (2002), 39--72. (Pages to be checked.)
+\bibitem{CastroZuazua2002} C.~Castro, E.~Zuazua, Concentration and lack of observability of waves in highly heterogeneous media, \emph{Arch. Ration. Mech. Anal.} 164 (2002), 39--72.
 
 \bibitem{DehmanErvedoza2017} B.~Dehman, S.~Ervedoza, Observability estimates for the wave equation with rough coefficients, \emph{C. R. Math. Acad. Sci. Paris} 355 (2017), 499--514.
 
@@ -1198,7 +1199,7 @@ arXiv:2608.00912 (2026).
 \bibitem{FuYongZhang2007} X.~Fu, J.~Yong, X.~Zhang, Exact controllability for multidimensional semilinear hyperbolic equations,
 \emph{SIAM J. Control Optim.} 46 (2007), 1578--1614.
 
-\bibitem{FursikovImanuvilov1996} A.~V.~Fursikov, O.~Yu.~Imanuvilov, \emph{Controllability of Evolution Equations}, Lecture Notes Series 34, Seoul National University, 1996. (Bibliographic data to be checked.)
+\bibitem{FursikovImanuvilov1996} A.~V.~Fursikov, O.~Yu.~Imanuvilov, \emph{Controllability of Evolution Equations}, Lecture Notes Series 34, Research Institute of Mathematics, Seoul National University, Seoul, 1996.
 
 \bibitem{Gagnon2023} L.~Gagnon, Sufficient conditions for the controllability of wave equations with a transmission condition at the interface, \emph{ESAIM Control Optim. Calc. Var.} 29 (2023), 51.
 
@@ -1235,6 +1236,10 @@ hyperbolic Cauchy problem with time-dependent data, \emph{Inverse Problems} 7 (1
 \bibitem{LRR2011} J.~Le~Rousseau, L.~Robbiano, Local and global Carleman estimates for parabolic operators with coefficients with jumps at interfaces, \emph{Invent. Math.} 183 (2011), 245--336.
 
 \bibitem{LRL2013} J.~Le~Rousseau, N.~Lerner, Carleman estimates for anisotropic elliptic operators with jumps at an interface, \emph{Anal. PDE} 6 (2013), 1601--1648.
+
+\bibitem{LiNirenberg2003} Y.~Y.~Li, L.~Nirenberg, Estimates for elliptic systems from composite material, \emph{Comm. Pure Appl. Math.} 56 (2003), 892--925.
+
+\bibitem{LiVogelius2000} Y.~Y.~Li, M.~Vogelius, Gradient estimates for solutions to divergence form elliptic equations with discontinuous coefficients, \emph{Arch. Ration. Mech. Anal.} 153 (2000), 91--151.
 
 \bibitem{Lions1988} J.-L.~Lions, \emph{Contr\^olabilit\'e exacte, perturbations et stabilisation de syst\`emes distribu\'es}, Tome 1, Masson, Paris, 1988.
 
