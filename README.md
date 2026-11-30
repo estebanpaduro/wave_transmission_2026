@@ -25,9 +25,9 @@ The folder is a git repository. Only the `.tex` sources, the Markdown files and 
 - **Changelog.** `changelog.md` gets one short entry per change set (format in `claude.md`); commit messages carry the detail.
 - **Comparing versions.** `latexdiff-vc --git -r v0 notes_carleman_transmission.tex` produces a marked-up PDF of the changes since tag `v0`.
 
-### Main document: `notes_carleman_transmission.tex` (English, 28 pp.)
-1. **Introduction:** motivation, model, inverse problems (IP-a) and (IP-p), **the transmission formulation (§1.4)**, related work, aims.
-2. **Main results and planned results:** standing assumptions and the class 𝒜_K with known jump ratio; **Theorems A–E** stated in full, each followed by a discussion of hypotheses, novelty and consequences; planned results P1–P6 with explicit target statements, status and consequences; Conjecture 2.1 (Lipschitz stability, piecewise H¹ norm).
+### Main document: `notes_carleman_transmission.tex` (English, 30 pp.)
+1. **Introduction:** motivation, model, inverse problems (IP-a) and (IP-p), **the transmission formulation (§1.4)**, **the measurement map and the levels of an answer (§1.5):** uniqueness, stability (Lipschitz, Hölder, logarithmic; conditional on a priori bounds), reconstruction, with a table placing the known results; related work (§1.6), aims.
+2. **Main results and planned results:** standing assumptions and the class 𝒜_K with known jump ratio; **Theorems A–E** stated in full, each followed by a discussion of hypotheses, novelty and consequences; planned results P1–P6 and the intermediate target P5′ (uniqueness and Hölder stability in 𝒜_K, without observability) with explicit target statements, status and consequences; Conjecture 2.1 (Lipschitz stability, piecewise H¹ norm).
 3. **First-order Carleman estimate with transmission conditions** (Thms A–C): Proposition 3.2 (now with τ²), Proposition 3.7 (localized), Lemmas 3.4–3.5.
 4. **Two-parameter Carleman estimate for the Laplacian** (Thm E). Known.
 5. **Two-parameter wave computations** (P1). Superseded by BIMO 2025, Thm 1.5.
@@ -38,7 +38,7 @@ The folder is a git repository. Only the `.tex` sources, the Markdown files and 
 Orange boxes mark points that are still open. Citation convention: Baudouin–Imba–Mercado–Osses 2025 is cited with its published numbering, which is the same as arXiv 2409.06260v1. Baudouin–Mercado–Osses 2007 is cited with the journal numbering (the same as arXiv 0804.1709v1). Bellassoued–Yamamoto 2017 is cited with the Springer numbering.
 
 ### Literature
-The related-work section of the note (§1.5) is the maintained literature survey. The former `literature_review.tex` (Nov 2026) is superseded and kept in `archived/`: its useful content (regularity references for P4, the link to Carleman-based reconstruction, verified bibliographic data) was merged into the note on 2026/11/30.
+The related-work section of the note (§1.6) is the maintained literature survey. The former `literature_review.tex` (Nov 2026) is superseded and kept in `archived/`: its useful content (regularity references for P4, the link to Carleman-based reconstruction, verified bibliographic data) was merged into the note on 2026/11/30.
 
 ### `references/` (local only, not in git)
 | File | Content |
@@ -59,6 +59,11 @@ The related-work section of the note (§1.5) is the maintained literature survey
 | `paper-ip.pdf` | Benabdallah–Gaitan–Le Rousseau 2007 (HAL version): heat equation, piecewise constant diffusion coefficient; Thm 1.2 (Carleman with flux jump), Thm 2.9 (Lipschitz). No analogue of Prop 3.2. |
 | `KdV-Inverse_BCCM-130207.pdf` | Baudouin–Cerpa–Crépeau–Mercado: principal coefficient of KdV. |
 | `Klibanov_Timonov_2004_Thm2.2.4_pp45-49.pdf` | Pointwise Carleman estimate (template of the old two-parameter attempt). |
+| `s00245-025-10270-6.pdf` | Louis-Rose–Perina–Tebou 2025 (Appl. Math. Optim. 91:71): 1-D transmission waves with coefficients varying up to the interface; Carleman estimates (Thm 1.4, weight with continuous flux, a(0) ≤ d(0)) and exact controllability. Cited in §1.6, P2c, Remark on 𝒜_K. Checked. |
+| `2507.10012v3.pdf` | Kian–Liu 2025: c⁻²∂ₜ²u − Δu = 0 in ℝ³, piecewise constant speed on balls + unknown initial datum, one passive measurement (all t > 0); uniqueness (Thms 2.1–2.3), Hölder for one ball (Thm 2.4). Non-divergence form. Cited in §1.5 table, §1.6, P5′. Checked. |
+| `2608.13670v1.pdf` | Oksanen–Rakesh–Salo 2026: fixed-angle scattering, smooth principal coefficients from finitely many plane waves; uniqueness. Cited in §1.6 (other frameworks). Checked. |
+| `2408.15100v2.pdf` | Joseph 2024: first-order hyperbolic systems with a flat interface. Not cited (not relevant). |
+| `1-s2.0-S0021999126003700-main.pdf` | Chen–Hu–Li 2026 (J. Comput. Phys. 562, 115017): smooth potential, Lipschitz via cut-off-free Carleman, PINNs. Not cited; the cut-off-free idea is cited via Huang–Imanuvilov–Yamamoto 2020 in P2c. |
 | `referencias.bib` | BibTeX for all references (not used by the `.tex` files, which have inline bibliographies). |
 
 **Still missing (optional):** Baudouin–de Buhan–Ervedoza–Osses 2021 (HAL hal-02458787).
@@ -88,6 +93,8 @@ Do not reuse the old state-of-the-art text in `01`/`02`: it partly translates th
 3. P2c, observability for the transmission problem with variable jumps: in the literature for a₁ ≥ a₂ (Lions 1988); state it precisely. Easy fallback with Dirichlet and Neumann data on all of ∂Ω: an energy estimate (KY2006 Lemma 2.3).
 4. P3, an initial datum for two weights in the interior: moderate; fallback is several measurements (BY2017 Cor 5.1).
 5. P4, regularity: can be assumed, as in the literature.
+
+Intermediate milestone: **P5′**, uniqueness and Hölder stability in 𝒜_K, needs P2a, P2b, P3 and P4 but not P2c.
 
 ## Original material
 `archived/material_magister/` holds the untouched original files: LaTeX sources, backups, OneNote notebooks and quantum-control photos (another project). Everything relevant from it has been extracted into the numbered folders of `archived/`. `estado_arte.tex` (2012–13 paper summaries) has been reviewed; its content is covered by the note.

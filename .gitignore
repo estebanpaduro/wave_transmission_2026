@@ -1,6 +1,7 @@
 # --- Local-only material (kept on disk, not versioned) ---
 archived/
 references/
+build/
 
 # --- PDFs (compiled output and papers) ---
 *.pdf

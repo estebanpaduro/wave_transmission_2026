@@ -83,19 +83,19 @@ it has jump discontinuities across interfaces. These notes focus on this situati
 Let $\Omega\subset\R^n$ be a bounded domain and $T>0$. Consider
 \begin{equation}\label{eq:general}
 \begin{cases}
-\partial_t^2 u-\displaystyle\sum_{i,j=1}^n\partial_i\big(a_{ij}(x)\,\partial_j u\big) = f(t,x), & (t,x)\in(0,T)\times\Omega,\\
+\partial_t^2 u-\displaystyle\sum_{i,j=1}^n\partial_i\big(a_{ij}(x)\,\partial_j u\big) = F(t,x), & (t,x)\in(0,T)\times\Omega,\\
 u(0,x)=u_0(x),\quad \partial_t u(0,x)=u_1(x), & x\in\Omega,\\
 B u = 0, & (t,x)\in(0,T)\times\partial\Omega,
 \end{cases}
 \end{equation}
-with $a_{ij}=a_{ji}\in L^\infty(\Omega)$ uniformly elliptic, $f\in L^2((0,T)\times\Omega)$, and initial data $(u_0,u_1)$.
+with $a_{ij}=a_{ji}\in L^\infty(\Omega)$ uniformly elliptic, a source $F\in L^2((0,T)\times\Omega)$, and initial data $(u_0,u_1)$.
 The boundary operator is either Dirichlet, $Bu=u|_{\partial\Omega}$, or Neumann, $Bu=\partial_\nu u|_{\partial\Omega}$.
 Equation \eqref{eq:general} models a wave in a heterogeneous anisotropic medium whose properties are encoded in $(a_{ij})$.
 
 The general anisotropic case is very hard; see Stolk's thesis \cite{Stolk2000} for the modelling and inversion
 of seismic data, including well-posedness for acoustic and elastic models with discontinuous coefficients.
 The usual simplification is an isotropic medium, $a_{ij}(x)=a(x)\delta_{ij}$, which gives the acoustic equation
-$\partial_t^2u-\Div(a\nabla u)=f$.
+$\partial_t^2u-\Div(a\nabla u)=F$.
 
 
 
@@ -104,22 +104,22 @@ $\partial_t^2u-\Div(a\nabla u)=f$.
 The main problem, in the isotropic case with Dirichlet data, is
 \begin{equation}\label{eq:main}
 \begin{cases}
-\partial_t^2 u-\Div(a(x)\nabla u) = f & \text{in } (0,T)\times\Omega,\\
+\partial_t^2 u-\Div(a(x)\nabla u) = F & \text{in } (0,T)\times\Omega,\\
 u = 0 & \text{on } (0,T)\times\partial\Omega,\\
 u(0)=u_0,\quad \partial_t u(0)=u_1 & \text{in }\Omega,
 \end{cases}
 \end{equation}
 \begin{quote}
-\textbf{(IP-a)} Recover $a(x)$ from the flux $\partial_\nu u$ on $(0,T)\times\partial\Omega$.
+\textbf{(IP-a)} Recover $a(x)$ from the flux $\partial_\nu u$ on $(0,T)\times\partial\Omega$ (or on a part $\Gamma_0$ of it; made precise in Section~\ref{sec:levels}).
 \end{quote}
 A simpler model problem is to recover a zeroth-order coefficient (potential) $p$ in
 \begin{equation}\label{eq:potential}
-\partial_t^2 u-\Delta u+p(x)u=f \ \text{ in }(0,T)\times\Omega,\qquad u=0 \text{ on }(0,T)\times\partial\Omega,\qquad u(0)=u_0,\ \partial_tu(0)=u_1,
+\partial_t^2 u-\Delta u+p(x)u=F \ \text{ in }(0,T)\times\Omega,\qquad u=0 \text{ on }(0,T)\times\partial\Omega,\qquad u(0)=u_0,\ \partial_tu(0)=u_1,
 \end{equation}
 \begin{quote}
 \textbf{(IP-p)} Recover $p(x)$ from $\partial_\nu u$ on $(0,T)\times\partial\Omega$.
 \end{quote}
-Both are \emph{single-measurement} problems: one solution, with one choice of $(u_0,u_1,f)$, is observed.
+Both are \emph{single-measurement} problems: one solution, with one choice of $(u_0,u_1,F)$, is observed. The letter $f$ is reserved for the difference $a-b$ of two coefficients (from Section~\ref{sec:results} on).
 The main interest is in (IP-a) when $a$ has a jump across an interface $\Gamma=\partial\Omega_1$,
 i.e.\ $a=a_1$ in $\Omega_1$ and $a=a_2$ in $\Omega_2$. In the 2013 thesis summary (\texttt{DOC}), the simplified version
 in which the medium is probed through the potential term was the planned first step.
@@ -127,7 +127,7 @@ in which the medium is probed through the potential term was the planned first s
 \begin{remark}
 Problem \eqref{eq:potential} is not a linearization of \eqref{eq:main}. It is the standard model problem: under the Bukhgeim--Klibanov method,
 after differentiating in time, the unknown appears in a zeroth-order term, instead of the first-order term $\Div(f\nabla u)$ produced by (IP-a).
-In the discontinuous setting, the relevant version of (IP-p) keeps the jumping coefficient in the principal part: $\partial_t^2u-\Div(a\nabla u)+pu=f$.
+In the discontinuous setting, the relevant version of (IP-p) keeps the jumping coefficient in the principal part: $\partial_t^2u-\Div(a\nabla u)+pu=F$.
 \end{remark}
 
 \subsection{The transmission formulation}\label{sec:transmission}
@@ -140,7 +140,7 @@ $\partial^{(i)}_{\nu_A}u_i:=\sum_{j,k}a^{(i)}_{jk}\,\partial_ku_i\,(\nu_i)_j$ be
 A weak solution of \eqref{eq:general} (with $u(t)\in H^1_0(\Omega)$ in the Dirichlet case, $H^1(\Omega)$ in the Neumann case) which is piecewise $H^2$ is exactly a solution of the \emph{transmission system}
 \begin{equation}\label{eq:transmission}
 \begin{cases}
-\partial_t^2u_i-\displaystyle\sum_{j,k}\partial_j\big(a_{jk}\partial_k u_i\big)=f & \text{in }(0,T)\times\Omega_i,\ i=1,2,\\
+\partial_t^2u_i-\displaystyle\sum_{j,k}\partial_j\big(a_{jk}\partial_k u_i\big)=F & \text{in }(0,T)\times\Omega_i,\ i=1,2,\\
 u_1=u_2 & \text{on }(0,T)\times\Gamma,\\
 \partial^{(1)}_{\nu_A}u_1+\partial^{(2)}_{\nu_A}u_2=0 & \text{on }(0,T)\times\Gamma,\\
 Bu=0 & \text{on }(0,T)\times\partial\Omega,
@@ -158,6 +158,72 @@ For $a_i\in W^{1,\infty}(\Omega_i)$ the problem is well posed in $C([0,T];H^1)\c
 The transmission form needs piecewise $H^2$ regularity, and the Bukhgeim--Klibanov argument needs more (piecewise $W^{2,\infty}$ regularity of $\partial_t^ku$, see (H4) in Section~\ref{sec:results}).
 Higher regularity requires compatibility conditions on the initial data; in particular $u_0$ must satisfy the flux condition in \eqref{eq:TCiso}. In the literature on transmission problems this regularity is \emph{assumed}: \cite[Thm.~1]{BMO2007} and \cite[Thm.~1.4]{BIMO2025} take $u\in H^1(0,T;L^\infty(\Omega))$ as a hypothesis.
 \end{remark}
+
+\subsection{The measurement map and the levels of an answer}\label{sec:levels}
+The formulations (IP-a) and (IP-p) above are informal. This subsection fixes what is known, what is measured and what ``recovering $a$'' means. All results and conjectures below refer to these definitions.
+
+\paragraph{Data, unknown and measurement.}
+Fix $T>0$, an observed part $\Gamma_0\subset\partial\Omega$ of the boundary, and one set of \emph{known} data:
+an initial displacement $u_0$, zero initial velocity $u_1=0$, zero source $F=0$, and a time-independent Dirichlet datum $h$ (compatible with $u_0$, for instance $h=u_0|_{\partial\Omega}$).
+The datum $u_0$ cannot vanish near $\partial\Omega$: the method needs $\nabla u_0\ne0$ outside small balls (target P3). This is why a nonzero Dirichlet datum is allowed.
+The unknown coefficient ranges over an \emph{admissible class} $\mathcal A$ of piecewise smooth functions. In these notes $\mathcal A=\mathcal A_K$ (Section~\ref{sec:standing}): $a$ is unknown in $\Omega$ up to $\Gamma$, its jump ratio $K=a_1/a_2$ on $\Gamma$ is known, and $a$ is known near $\partial\Omega$.
+For $a\in\mathcal A$ let $u_a$ be the solution of the transmission problem \eqref{eq:transmission}--\eqref{eq:TCiso} with these data and $u_a=h$ on $(0,T)\times\partial\Omega$. The \emph{measurement map} is
+\[
+\Lambda:\mathcal A\to L^2((0,T)\times\Gamma_0),\qquad \Lambda(a)=\partial_\nu u_a\big|_{(0,T)\times\Gamma_0}.
+\]
+The inverse problem (IP-a) is to invert $\Lambda$ on $\mathcal A$. For (IP-p) the unknown is $p$, the principal coefficient is known, and $\Lambda(p)=\partial_\nu u_p|_{(0,T)\times\Gamma_0}$.
+
+\paragraph{One measurement versus many.}
+$\Lambda$ uses \emph{one} solution, produced by one fixed choice of data. This is different from the Dirichlet-to-Neumann setting, in which all boundary data $h$ are allowed and the whole map $h\mapsto\partial_\nu u$ is known. A single measurement is a function of $n$ variables ($t$ and $n-1$ boundary variables), and so is the unknown $a(x)$. The problem is therefore formally determined, which is why one measurement can be enough. The price is that the datum $u_0$ must be chosen with care: it must be non-degenerate (target P3), and it must be compatible with the interface (Theorem~\ref{thmC}).
+
+\paragraph{Levels of an answer.}
+Let $\mathcal A_M\subset\mathcal A$ be a set defined by a priori bounds (for instance $\|a_i\|_{C^2(\overline{\Omega_i})}\le M$), and let $X$ and $Y$ be norms for the coefficient and for the data.
+\begin{enumerate}[label=(L\arabic*),leftmargin=2.8em]
+\item \emph{Uniqueness.} If $a,b\in\mathcal A$ and $\Lambda(a)=\Lambda(b)$, then $a=b$. In other words, $\Lambda$ is injective: the same observation comes from the same coefficient.
+\item \emph{Stability.} There is a modulus $\omega$ with $\omega(r)\to0$ as $r\to0$ such that, for $a,b\in\mathcal A_M$,
+\[
+\|a-b\|_X\le\omega\big(\|\Lambda(a)-\Lambda(b)\|_Y\big).
+\]
+So similar observations come from similar coefficients, with a quantified rate. The rate is called
+\emph{Lipschitz} if $\omega(r)=Cr$, \emph{H\"older} if $\omega(r)=Cr^\kappa$ with $\kappa\in(0,1)$, and \emph{logarithmic} if $\omega(r)=C|\log r|^{-\kappa}$ for small $r$.
+The constant $C$ (and $\kappa$) may depend on $M$, $T$, the geometry and the data.
+\item \emph{Reconstruction.} An algorithm that computes $a$ from $\Lambda(a)$, ideally with convergence that does not need a good initial guess.
+\end{enumerate}
+Each level implies the previous one: stability with any modulus implies uniqueness on $\mathcal A_M$ (take $\Lambda(a)=\Lambda(b)$), and a convergence proof for reconstruction usually rests on a stability estimate, as in \cite{BdBEO2021}.
+The rate in (L2) measures how much noise in the data is amplified: with a Lipschitz estimate, an error $\delta$ in the data gives an error $O(\delta)$ in $a$; with a logarithmic estimate it gives only $O(|\log\delta|^{-\kappa})$.
+
+\begin{remark}[What the stability estimates do and do not say]\label{rem:levels}
+\begin{enumerate}[nosep,label=(\roman*),leftmargin=2em]
+\item \emph{Stability is conditional.} Every estimate below holds only on a set $\mathcal A_M$ cut out by a priori bounds, and its constant depends on $M$; this is how the ill-posedness of the problem shows up. In Conjecture~\ref{conj:main} these bounds are $m$ (on the coefficients) and $M_1$ (on the solution, hypothesis (H4)).
+\item \emph{The norms matter.} The estimates of Bukhgeim--Klibanov type measure the data through $\partial_t^2$: in Conjecture~\ref{conj:main}, $\|\Lambda(a)-\Lambda(b)\|_Y=\|\partial_t^2\partial_\nu(u_a-u_b)\|_{L^2((0,T)\times\Gamma_0)}$. Since $u_a-u_b$ and $\partial_t(u_a-u_b)$ vanish at $t=0$, this is equivalent to the $H^2(0,T;L^2(\Gamma_0))$ norm of $\Lambda(a)-\Lambda(b)$. So a Lipschitz estimate in these norms is not well-posedness in the usual sense: the data are measured in a norm stronger than $L^2$.
+\item \emph{The results are global.} Carleman estimates give uniqueness and stability for any pair $a,b\in\mathcal A_M$, with no smallness of $a-b$. Linearization would only give local results.
+\item \emph{The hypotheses are needed for the rate.} Without geometric and sign conditions on the interface, quantitative unique continuation across the interface is only logarithmic, and this is optimal \cite{Filippas2022,Filippas2023}. When only an arbitrary small part of the boundary is observed, the known stability for smooth coefficients is logarithmic \cite{Bellassoued2004log,BY2006}. Lipschitz stability needs observability-type conditions (target P2c).
+\end{enumerate}
+\end{remark}
+
+\paragraph{Where the known results stand.}
+The following table places the closest results at their level. ``1 meas.'' means a single measurement in the sense above.
+
+{\footnotesize
+\noindent\begin{tabularx}{\textwidth}{@{}p{3.2cm}p{4.6cm}X@{}}
+\toprule
+Reference & Unknown and setting & Level reached \\
+\midrule
+\cite{BMO2007,Mercado2024,BGM2022} & potential $p$; constant jumping $a_i$ (convex, flat or non-convex interface) & Lipschitz, 1 meas. \\
+\cite{BIMO2025} & potential $p$; $a_i$ variable up to $\Gamma$ & Lipschitz, 1 meas. \\
+\cite{Bellassoued2004,BY2008} & smooth speed, non-divergence form & Lipschitz, 1 meas. \\
+\cite{ImanuvilovYamamoto2003} & smooth $a$, divergence form & H\"older, 1 meas.\ (interior data) \\
+\cite{KlibanovYamamoto2006} & smooth $a$, divergence form & Lipschitz in $H^2$, 1 meas., Dirichlet and Neumann data on all of $\partial\Omega$ \\
+\cite[Thm.~5.8]{BellassouedYamamoto2017} & smooth $a$, divergence form & Lipschitz in $H^1$, 1 meas., Neumann data on $\Gamma_0$ \\
+\cite{BY2006} & smooth $a$, arbitrary small $\Gamma_0$ & logarithmic \\
+\cite{Riahi2015} & jumping $a$ in $\R^2$, $a$ known and constant near $\Gamma$ & H\"older, 2 meas. \\
+\cite{KianLiu2025} & piecewise constant speed (ball inclusions, unknown positions), non-divergence form, $\R^3$, unknown initial datum & uniqueness; H\"older for one ball; 1 passive meas.\ for all $t>0$ \\
+\textbf{These notes} & jumping $a\in\mathcal A_K$, $n\ge2$ & uniqueness: target P5$'$; Lipschitz: Conjecture~\ref{conj:main} \\
+\bottomrule
+\end{tabularx}}
+
+\medskip
+So, for a main coefficient in divergence form that jumps across $\Gamma$ and varies inside each subdomain, the only result we know is at the H\"older level, with two measurements and no unknown values near $\Gamma$. One-measurement uniqueness is known for piecewise constant speeds in non-divergence form \cite{KianLiu2025}, but to our knowledge it has not been proved in $\mathcal A_K$. Conjecture~\ref{conj:main} aims directly at Lipschitz stability. Target P5$'$ (Section~\ref{sec:planned}) records that uniqueness, and a H\"older estimate, need fewer ingredients.
 
 \subsection{Related work}\label{sec:related}
 
@@ -198,7 +264,7 @@ This is the closest parabolic counterpart of the problem studied here.
 For waves the situation is more rigid, because rays can be trapped near the interface. Lions \cite{Lions1988} proved exact controllability for a star-shaped inner domain whose wave speed is larger than the outer one ($a_1>a_2$).
 Gaussian-beam constructions show that some geometric and sign assumptions are needed \cite{MaciaZuazua2002,CastroZuazua2002}.
 Without any assumption on the geometry or on the sign of the jump, Filippas \cite{Filippas2022} proved quantitative unique continuation of logarithmic type by a local Carleman estimate and the propagation method of Laurent--L\'eautaud.
-Using eigenfunctions that concentrate exponentially near the interface (whispering gallery modes), he also showed that this logarithmic rate is optimal \cite{Filippas2023}. Microlocal sufficient conditions for controllability are in \cite{Gagnon2023}.
+Using eigenfunctions that concentrate exponentially near the interface (whispering gallery modes), he also showed that this logarithmic rate is optimal \cite{Filippas2023}. Microlocal sufficient conditions for controllability are in \cite{Gagnon2023}. In one space dimension, Louis-Rose, Perina and Tebou \cite{LouisRosePerinaTebou2025} prove Carleman estimates, with boundary and with internal observation, for the transmission problem $y_{tt}-(a(x)y_x)_x+My=0$, $z_{tt}-(d(x)z_x)_x+Nz=0$ with coefficients $a,d$ varying up to the interface and bounded potentials, and deduce exact controllability with a single control. Their weight has continuous flux at the interface, and they need $a(0)\le d(0)$ (the unobserved side is faster), the one-dimensional counterpart of Lions' condition; they note that in one dimension observability itself holds without it \cite[Rem.~1.5]{LouisRosePerinaTebou2025}.
 Observability for rough coefficients, including interfaces meeting the boundary, was recently obtained by regularization and multipliers \cite{EIMO2026}, building on \cite{DehmanErvedoza2017,BDLR2024}.
 
 \paragraph{Inverse problems for transmission waves.}
@@ -210,11 +276,12 @@ A survey with open problems is \cite{Mercado2025}. Related results by other grou
 For the KdV equation, the same programme has been carried out with a piecewise constant main coefficient \cite{Loyola2025}, and the principal coefficient of KdV has been recovered with Lipschitz stability \cite{BCCM2014}.
 
 \paragraph{The main coefficient with jumps.}
-For the problem considered here, recovering a main coefficient that jumps across $\Gamma$, the only result we are aware of is due to Riahi \cite{Riahi2015}.
+For the problem considered here (a bounded domain, a principal coefficient in divergence form that is piecewise smooth and may vary inside each subdomain, and the Bukhgeim--Klibanov framework), the only directly comparable result we are aware of is due to Riahi \cite{Riahi2015}.
 In $\R^2$, with $\Omega_1$ strictly convex and $a_j\in C^2(\overline{\Omega_j})$, it assumes that $a$ equals a known piecewise constant $c^*$ (with $c_1^*>c_2^*$) in a neighbourhood of $\Gamma$, and it uses \emph{two} measurements, one for each weight centre $x_k^*$.
 It proves the \emph{H\"older} estimate $\sum_j\|a_j-b_j\|_{H^1(\Omega_j)}\le C(\sum_k\|\partial_\nu(u_a^k-u_b^k)\|_{H^3(-T,T;L^2(\Gamma^+))})^\kappa$ \cite[Thm.~1.1]{Riahi2015}.
 Since $f=a-b$ vanishes near $\Gamma$, the first-order estimate \cite[Lemma~2.4]{Riahi2015} is applied to functions in $H^1_0(\Omega_j)$, and no interface terms arise. The $H^1$ version \cite[Lemma~3.1]{Riahi2015} follows by applying it to $f$ and to $\partial_jf$.
 The H\"older exponent again comes from bounding the cut-off terms a priori \cite[(1.14)]{Riahi2015}.
+In a different setting, Kian and Liu \cite{KianLiu2025} recover, from a single passive measurement $u|_{\R_+\times\partial\Omega}$ (all positive times), both an unknown initial datum and a piecewise constant speed in $c^{-2}\partial_t^2u-\Delta u=0$ on $\R^3$, with inclusions given by balls (or unions of balls with holes) of unknown location. They prove uniqueness \cite[Thms.~2.1--2.3]{KianLiu2025} and, for a single ball, H\"older stability \cite[Thm.~2.4]{KianLiu2025}, by low-frequency (Laplace transform) arguments. There the unknown multiplies $\partial_t^2$, so $\partial_\nu u$ is continuous across the inclusions and no flux jump appears, and the unknown is described by finitely many parameters; this is the non-divergence situation of \cite{Bellassoued2004,BY2008}, not the transmission problem studied here.
 Recovering the main coefficient itself, and allowing variable coefficients, are listed as open problems in \cite{Mercado2025}.
 A Lipschitz estimate from a single measurement, with coefficients varying up to the interface, is the natural target suggested by \cite{BIMO2025}.
 
@@ -223,6 +290,7 @@ Global Carleman estimates also lead to globally convergent reconstruction algori
 and Klibanov's convexification \cite{KlibanovLi2021}. One-parameter weights are preferable there for numerical reasons, which motivates \cite{BIMO2025}.
 Numerical unique continuation (variational data assimilation) for waves in a medium with a jump is studied in \cite{BurmanPreussBeeck2025}: the experiments suggest that the stability known for homogeneous media carries over, but the computations are much more demanding.
 With many measurements (the Dirichlet-to-Neumann map) and finitely many unknowns, conditional Lipschitz stability holds for piecewise constant wave speeds on known \cite{BdHFS2016} or unknown polyhedral \cite{BdHFV2015} partitions, following the approach of \cite{AlessandriniVessella2005}.
+Oksanen, Rakesh and Salo \cite{OksanenRakeshSalo2026} recover the smooth coefficients $a_{ij}$ of the principal part of $\partial_t^2-a_{ij}\partial_i\partial_j-\dots$ in $\R^n$ from the boundary data of finitely many incoming plane waves (and associated complementary solutions), a formally determined problem with uniqueness obtained through a sequence of Carleman estimates; the ``interface'' in their argument is the characteristic surface of the plane wave, not a discontinuity of the medium.
 Following \cite{KlibanovYamamoto2006}, Ma and Zhai \cite[Thm.~1.1]{MaZhai2026} recover simultaneously a smooth principal coefficient $p$ (in $H^2$) and the initial displacement (in $H^1$) of $\partial_t^2u-\Div(p\nabla u)=0$, with Lipschitz stability, from Dirichlet and Neumann data on the whole boundary. They need a structural inequality \cite[(1.5)]{MaZhai2026} between the two unknown differences, because both enter the same initial value of the differentiated equation. Geophysical motivation for discontinuous media is discussed in \cite{Stolk2000}.
 
 
@@ -238,7 +306,7 @@ The approach is the Bukhgeim--Klibanov method, which needs two Carleman estimate
 The contribution of these notes is (b), together with a precise account of what remains to obtain stability for (IP-a).
 
 \subsection{Organization}
-Section~\ref{sec:results} states the main results (Theorems~\ref{thmA}--\ref{thmE}), the planned results P1--P6 and Conjecture~\ref{conj:main}, with a discussion of hypotheses and consequences.
+Section~\ref{sec:levels} defines the measurement map and the levels (uniqueness, stability, reconstruction) at which the inverse problem can be answered. Section~\ref{sec:results} states the main results (Theorems~\ref{thmA}--\ref{thmE}), the planned results P1--P6 (with the intermediate target P5$'$) and Conjecture~\ref{conj:main}, with a discussion of hypotheses and consequences.
 Section~\ref{sec:first} proves the first-order Carleman estimate with transmission conditions (Theorems~\ref{thmA}--\ref{thmC}). Section~\ref{sec:lap} proves the two-parameter pointwise Carleman estimate for the Laplacian (Theorem~\ref{thmE}).
 Section~\ref{sec:wave} collects the unfinished computations towards a two-parameter pointwise estimate for $a(x)\partial_t^2-\Delta$ (P1, superseded).
 Section~\ref{sec:roadmap} collects the literature results needed for Conjecture~\ref{conj:main}, shows how they combine, and proves Theorem~\ref{thmD}. Section~\ref{sec:outline} lists the survey sections that were planned but never written. Appendix~\ref{app:transmission} proves the equivalence of the weak and transmission formulations.
@@ -372,8 +440,9 @@ with piecewise gradients of $f$.
 \[
 \|w(0)\|_{H^1(\Omega)}\le C\big(\|\partial_\nu w\|_{L^2((-T,T)\times\Gamma_0)}+\|F\|_{L^1(-T,T;L^2(\Omega))}\big).
 \]
-\emph{Status:} in the literature for $a_1\ge a_2$ and star-shaped $\Omega_1$ \cite{Lions1988}, by multipliers; to be stated precisely for variable jumps. If Dirichlet and Neumann data on all of $\partial\Omega$ are allowed, an energy estimate as in \cite[Lemma~2.3]{KlibanovYamamoto2006} suffices; for the transmission problem it only needs the interface terms to cancel, which they do. Effort: low.
+\emph{Status:} in the literature for $a_1\ge a_2$ and star-shaped $\Omega_1$ \cite{Lions1988}, by multipliers; to be stated precisely for variable jumps. A Carleman proof with coefficients varying up to the interface exists in one dimension \cite[Thm.~1.4]{LouisRosePerinaTebou2025}; it is a model for the multidimensional statement, not a substitute. If Dirichlet and Neumann data on all of $\partial\Omega$ are allowed, an energy estimate as in \cite[Lemma~2.3]{KlibanovYamamoto2006} suffices; for the transmission problem it only needs the interface terms to cancel, which they do. Effort: low.
 \emph{Consequence:} it decides between H\"older and Lipschitz. Without it, the cut-off terms are bounded by an a priori constant, which gives a H\"older estimate as in \cite{ImanuvilovYamamoto2003,Riahi2015}; with it, they are absorbed and the estimate is Lipschitz \cite{KlibanovYamamoto2006}, \cite[(5.81)--(5.82)]{BellassouedYamamoto2017}.
+\emph{Remark (cut-off-free Carleman estimates).} For source and potential problems, the time cut-off can be avoided: one works on $(0,T)$, and the term at $t=T$ is bounded by the forward energy estimate \cite{HuangImanuvilovYamamoto2020,HuangKianSoccorsiYamamoto2023}. This does not obviously remove P2c here: after the second differentiation, $w(0)=\Div(f\nabla u_0)$, so the forward energy of $w$ involves $\|f\|_{H^2}$, which the left-hand side (piecewise $H^1$) does not control. To be checked.
 
 \subsubsection*{P3. Admissible initial datum for two weights}
 \emph{Statement.} There is $u_0$, piecewise $C^3$, continuous across $\Gamma$, with $K\partial_{\nu_1}u_{0,1}=\partial_{\nu_1}u_{0,2}$ on $\Gamma$, $u_0=0$ near $\partial\Omega$ (or a fixed Dirichlet datum), and
@@ -399,9 +468,18 @@ Let $u_0$ be as in P3, $u_1=0$, with the same Dirichlet datum for both problems,
 \item \emph{Proof plan.} Section~\ref{sec:BKsketch} shows that the conjecture follows from \cite[Thm.~1.5]{BIMO2025}, the two-weight argument of \cite[\S3]{BIMO2025}, Theorems~\ref{thmA}--\ref{thmC}, P2a--P2c, P3 and P4. P2b is the main difficulty.
 \item \emph{Comparison with \cite{Riahi2015}.} The conjecture would give Lipschitz instead of H\"older stability, one measurement instead of two (if P3 holds globally), any $n\ge2$ instead of $\R^2$, and coefficients varying up to $\Gamma$ with unknown values there, at the price of a known ratio $a_1/a_2$ on $\Gamma$ (forced by the method, Theorem~\ref{thmC}).
 \item \emph{The norm.} The piecewise $H^1$ norm is the one obtained in the smooth case \cite[Thm.~5.8]{BellassouedYamamoto2017} and in \cite[Thm.~1.1]{Riahi2015}; \cite{KlibanovYamamoto2006} obtain $H^2$ with Cauchy data on the whole boundary.
-\item \emph{Weaker versions.} Without P2c the same argument gives a H\"older estimate; without a global P3 it gives the estimate with two measurements.
+\item \emph{Weaker versions.} Without P2c the same argument gives a H\"older estimate, and in particular uniqueness (target P5$'$); without a global P3 it gives the estimate with two measurements.
 \item \emph{Reconstruction.} The proof uses the one-parameter weight of \cite{BIMO2025}, so it is the kind of Lipschitz estimate on which the Carleman-based reconstruction method is built; for a smooth wave speed this is done in \cite{BdBEO2021}. A proof of the conjecture would therefore suggest a globally convergent algorithm for the jumping main coefficient, and a possible numerical companion to these notes.
 \end{enumerate}
+
+\subsubsection*{P5$'$. Uniqueness and H\"older stability in $\mathcal A_K$ (intermediate target)}
+\emph{Statement.} Under the hypotheses of Conjecture~\ref{conj:main} except observability: if $a,b\in\mathcal A_K$ and $\partial_\nu u_a=\partial_\nu u_b$ on $(0,T)\times\Gamma_0$, then $a=b$. More precisely, there are $C>0$ and $\kappa\in(0,1)$, depending on $m$ and $M_1$, such that
+\[
+\|a_1-b_1\|_{H^1(\Omega_1)}+\|a_2-b_2\|_{H^1(\Omega_2)}\le C\,\|\partial_\nu\partial_t^2(u_a-u_b)\|_{L^2((0,T)\times\Gamma_0)}^{\kappa}.
+\]
+\emph{Ingredients:} \cite[Thm.~1.5]{BIMO2025} with the two-weight argument, Theorems~\ref{thmA}--\ref{thmC}, P2a, P2b, P3 and P4, but \emph{not} P2c. In Step~5 of Section~\ref{sec:BKsketch} the cut-off terms are bounded by $Ce^{2sd_1}$ times an a priori bound on the energy of $\partial_t^2(u_a-u_b)$ (from (H4)), while the left-hand side contains $e^{2sd_0}\|a-b\|^2$ with $d_0>d_1$. Optimizing in $s$ gives the H\"older estimate; with zero data, letting $s\to\infty$ gives $a=b$.
+\emph{Status:} open; it follows from the same open targets as the conjecture, minus P2c.
+\emph{Consequence:} to our knowledge, this would be the first one-measurement uniqueness result, in the bounded-domain Bukhgeim--Klibanov setting, for a divergence-form main coefficient that is piecewise smooth and unknown up to the interface (for piecewise constant speeds in non-divergence form, see \cite{KianLiu2025}); it improves \cite{Riahi2015} (two measurements, $a$ known near $\Gamma$) at the H\"older level. It is the natural first milestone if observability for variable jumps (P2c) turns out to be harder than expected.
 
 \subsubsection*{P6. Survey sections of the thesis}
 Well-posedness, energy estimates, single versus multiple observations, counterexamples (Section~\ref{sec:outline}).
@@ -489,7 +567,7 @@ Hence $\partial_{\nu_1}u_1\,\partial_{\nu_1}\rho_1=\nabla u_1\cdot\nabla\rho_1\g
 
 \begin{remark}[Admissible class]\label{rem:class}
 By Lemma~\ref{lem:ratio}, the admissible class for (IP-a) must fix the jump ratio: $\mathcal A_K=\{a:\ a_1/a_2=K\text{ on }\Gamma\}$, with $K$ known.
-For $\rho=\mu^{x_1}$, the normal derivative of $\rho$ jumps by the constant factor $\gamma$ \cite[(29)]{BIMO2025}. So the choice $u_0=\mu^{x_1}$ satisfies the flux condition for $a$ only when $K\equiv\gamma$. However, $u_0$ need not be the weight itself; Lemma~\ref{lem:u0near} removes this restriction near $\Gamma$.
+For $\rho=\mu^{x_1}$, the normal derivative of $\rho$ jumps by the constant factor $\gamma$ \cite[(29)]{BIMO2025}. So the choice $u_0=\mu^{x_1}$ satisfies the flux condition for $a$ only when $K\equiv\gamma$. However, $u_0$ need not be the weight itself; Lemma~\ref{lem:u0near} removes this restriction near $\Gamma$. The case $K\equiv\gamma$, in which the weight itself satisfies the flux condition, is the one used in the one-dimensional Carleman estimate of \cite{LouisRosePerinaTebou2025}, whose weight satisfies $a(0)r'(0)=d(0)\hat r'(0)$; in P2a it is the borderline case $c=0$ of the interface term.
 \end{remark}
 
 \subsection{Proof}
@@ -953,6 +1031,7 @@ P2b: $H^1$ first-order estimate & open & \textbf{involved} & smooth: \cite[Lemma
 P2c: observability or energy estimate & in literature / easy & low & \cite{Lions1988} for $a_1\ge a_2$ ($\Gamma_0$ data); with full lateral Cauchy data, an energy estimate as in \cite[Lemma~2.3]{KlibanovYamamoto2006} suffices \\
 P3: admissible $u_0$ & partial & moderate & near $\Gamma$: done (Lemma~\ref{lem:u0near}) \\
 P4: regularity & open & moderate, or assume & assumed in \cite[Thm.~1]{BMO2007}, \cite[Thm.~1.4]{BIMO2025} \\
+P5$'$: uniqueness / H\"older in $\mathcal A_K$ & open & follows from P2a, P2b, P3, P4 & no P2c needed; improves \cite{Riahi2015} \\
 \bottomrule
 \end{tabularx}}
 
@@ -1107,7 +1186,7 @@ Item 6 is relevant for justifying the geometric and jump hypotheses (convex or s
 We use the notation of Section~\ref{sec:transmission}. Take $V=H^1_0(\Omega)$ (Dirichlet) or $V=H^1(\Omega)$ (Neumann). Then $u$ is a weak solution of \eqref{eq:general} if
 $u(t)\in V$ and, for a.e.\ $t$,
 \begin{equation}\label{eq:weak}
-\int_\Omega \partial_t^2u\, v\dd x+\int_\Omega\sum_{j,k}a_{jk}\,\partial_k u\,\partial_j v\dd x=\int_\Omega f v\dd x\qquad\forall v\in V.
+\int_\Omega \partial_t^2u\, v\dd x+\int_\Omega\sum_{j,k}a_{jk}\,\partial_k u\,\partial_j v\dd x=\int_\Omega F v\dd x\qquad\forall v\in V.
 \end{equation}
 
 \begin{lemma}\label{lem:equiv}
@@ -1116,8 +1195,8 @@ Let $u$ be a weak solution with $u_i=u|_{\Omega_i}\in H^2(\Omega_i)$ for a.e.\ $
 \begin{proof}
 Splitting \eqref{eq:weak} and integrating by parts in each $\Omega_i$ gives
 \begin{align*}
-0&=\int_{\Omega_1}\Big[\partial_t^2u_1-\sum_{j,k}\partial_j\big(a_{jk}\partial_k u_1\big)-f\Big]v\dd x
- +\int_{\Omega_2}\Big[\partial_t^2u_2-\sum_{j,k}\partial_j\big(a_{jk}\partial_k u_2\big)-f\Big]v\dd x\\
+0&=\int_{\Omega_1}\Big[\partial_t^2u_1-\sum_{j,k}\partial_j\big(a_{jk}\partial_k u_1\big)-F\Big]v\dd x
+ +\int_{\Omega_2}\Big[\partial_t^2u_2-\sum_{j,k}\partial_j\big(a_{jk}\partial_k u_2\big)-F\Big]v\dd x\\
 &\quad+\int_\Gamma\Big(\partial^{(1)}_{\nu_A}u_1+\partial^{(2)}_{\nu_A}u_2\Big)v\dd\sigma
 +\int_{\partial\Omega}\partial_{\nu_A}u_2\, v\dd\sigma .
 \end{align*}
@@ -1211,12 +1290,18 @@ arXiv:2608.00912 (2026).
 
 \bibitem{Hormander1963} L.~H\"ormander, \emph{Linear Partial Differential Operators}, Springer, Berlin, 1963.
 
+\bibitem{HuangImanuvilovYamamoto2020} X.~Huang, O.~Yu.~Imanuvilov, M.~Yamamoto, Stability for inverse source problems by Carleman estimates, \emph{Inverse Problems} 36 (2020), 125006.
+
+\bibitem{HuangKianSoccorsiYamamoto2023} X.~Huang, Y.~Kian, \'E.~Soccorsi, M.~Yamamoto, Determination of source or initial values for acoustic equations with a time-fractional attenuation, \emph{Anal. Appl.} 21 (2023), 1105--1130.
+
 \bibitem{Imanuvilov2002} O.~Yu.~Imanuvilov, On Carleman estimates for hyperbolic equations, \emph{Asymptot. Anal.} 32 (2002), 185--220.
 
 \bibitem{ImanuvilovYamamoto2003} O.~Yu.~Imanuvilov, M.~Yamamoto, Determination of a coefficient in an acoustic equation with a single measurement,
 \emph{Inverse Problems} 19 (2003), 157--171.
 
 \bibitem{JiangZhang2023} Z.~Jiang, W.~Zhang, Stability of inverse source problem for a transmission wave equation with multiple interfaces of discontinuity, \emph{ESAIM Control Optim. Calc. Var.} 29 (2023), 38.
+
+\bibitem{KianLiu2025} Y.~Kian, H.~Liu, Uniqueness and stability in determining the wave equation from a single passive boundary measurement, arXiv:2507.10012 (2025).
 
 \bibitem{KlibanovTimonov2004} M.~V.~Klibanov, A.~Timonov, \emph{Carleman Estimates for Coefficient Inverse Problems and Numerical Applications}, VSP, Utrecht, 2004.
 
@@ -1243,6 +1328,8 @@ hyperbolic Cauchy problem with time-dependent data, \emph{Inverse Problems} 7 (1
 
 \bibitem{Lions1988} J.-L.~Lions, \emph{Contr\^olabilit\'e exacte, perturbations et stabilisation de syst\`emes distribu\'es}, Tome 1, Masson, Paris, 1988.
 
+\bibitem{LouisRosePerinaTebou2025} C.~Louis-Rose, A.~Perina, L.~Tebou, Carleman estimates and exact controllability results for a transmission system of two nonconservative wave equations, \emph{Appl. Math. Optim.} 91 (2025), 71.
+
 \bibitem{Loyola2025} C.~Loyola, Carleman estimates for the Korteweg--de Vries equation with piecewise constant main coefficient, arXiv:2505.07264 (2025).
 
 \bibitem{MaZhai2026} S.~Ma, Q.~Zhai, Lipschitz stability in the simultaneous recovery of wave speed and initial source, arXiv:2609.30767 (2026).
@@ -1257,6 +1344,8 @@ Trends in Mathematics 11, Birkh\"auser, 2025, 217--222.
 
 \bibitem{PuelYamamoto1997} J.-P.~Puel, M.~Yamamoto, Generic well-posedness in a multidimensional hyperbolic inverse problem,
 \emph{J. Inverse Ill-Posed Probl.} 5 (1997), 55--83.
+
+\bibitem{OksanenRakeshSalo2026} L.~Oksanen, Rakesh, M.~Salo, Fixed angle inverse scattering with non-constant velocity, arXiv:2608.13670 (2026).
 
 \bibitem{PuelYamamoto1996} J.-P.~Puel, M.~Yamamoto, On a global estimate in a linear inverse hyperbolic problem, \emph{Inverse Problems} 12 (1996), 995--1002.
 
