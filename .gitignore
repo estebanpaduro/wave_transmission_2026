@@ -1,0 +1,38 @@
+# --- Local-only material (kept on disk, not versioned) ---
+archived/
+references/
+
+# --- PDFs (compiled output and papers) ---
+*.pdf
+
+# --- LaTeX build artifacts ---
+*.aux
+*.bbl
+*.bcf
+*.blg
+*.fdb_latexmk
+*.fls
+*.lof
+*.log
+*.lot
+*.nav
+*.out
+*.run.xml
+*.snm
+*.synctex.gz
+*.synctex(busy)
+*.toc
+*.xdv
+*.dvi
+_minted*/
+
+# --- Editor backups and temp files ---
+*.bak
+*.sav
+*~
+*.swp
+
+# --- OS files ---
+desktop.ini
+Thumbs.db
+.DS_Store

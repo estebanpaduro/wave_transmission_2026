@@ -1,0 +1,1273 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[english]{babel}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage{enumitem}
+\usepackage{booktabs,tabularx}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!50!black,citecolor=green!40!black,urlcolor=blue!50!black}
+
+% ---------------------------------------------------------------------------
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\Div}{\operatorname{div}}
+\newcommand{\e}{e^{2\tau\rho}}
+\newcommand{\Ot}{O\!\left(\tfrac{1}{s\psi}\right)}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{mainthm}{Theorem}\renewcommand{\themainthm}{\Alph{mainthm}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+% Editorial notes (added in 2026, not part of the original drafts)
+\newtcolorbox{ednotebox}{colback=orange!6,colframe=orange!70!black,boxrule=0.5pt,
+  left=4pt,right=4pt,top=2pt,bottom=2pt,fonttitle=\bfseries\small,title=Editorial note,breakable}
+\newcommand{\ednote}[1]{\begin{ednotebox}\small #1\end{ednotebox}}
+\newtcolorbox{litbox}{colback=blue!4,colframe=blue!55!black,boxrule=0.5pt,
+  left=4pt,right=4pt,top=2pt,bottom=2pt,fonttitle=\bfseries\small,title=In the literature,breakable}
+\newcommand{\litnote}[1]{\begin{litbox}\small #1\end{litbox}}
+\newcommand{\src}[1]{\hfill{\footnotesize\textcolor{gray}{[source: \texttt{#1}]}}}
+
+\title{Carleman estimates and an inverse problem for the wave equation\\
+with a discontinuous main coefficient\\[4pt]
+\large Organized notes from a master's thesis draft (2013--2016)}
+\author{Esteban Paduro}
+\date{Compiled and edited November 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+These notes collect, in English and in one place, the computations from an unfinished master's thesis
+(UTFSM, 2013) and from the revised notes of January 2016 on the inverse problem of recovering
+the main coefficient of a wave equation when this coefficient jumps across an interior interface.
+Repeated computations have been merged and evident typos fixed. Places where an argument is incomplete,
+wrong, or needs clarification are marked with \emph{editorial notes} (orange boxes), written in 2026.
+Results labelled \emph{(2026)} were added in the November 2026 revision; relations to the literature are given in remarks.
+\end{abstract}
+
+\ednote{\textbf{Sources.} Each section cites in grey the draft it comes from (folder \texttt{carleman\_wave\_2026/}):
+\texttt{N16} = \texttt{01\_notas\_2016} (consolidated 2016 notes); \texttt{T13} = \texttt{02\_borrador\_tesis\_2013} (2013 draft);
+\texttt{MS} = \texttt{03\_manuscritos\_transcritos} (handwritten pages); \texttt{DOC} = \texttt{04\_documentos\_tesis}.
+Orange boxes mark points that are still open; results marked \emph{(2026)} were added in the November 2026 revision.}
+
+\tableofcontents
+
+%===========================================================================
+\section{Introduction}
+\src{T13 introduccion.tex, Trabajo Propios, N16 \S1, DOC}
+
+\subsection{Motivation}
+Recovering the physical properties of a medium from measurements of waves travelling through it is a basic
+question in soil characterization, computed tomography and oil and gas prospecting. In all these settings
+the propagation is modelled by a wave equation, and the properties of the medium (density, conductivity,
+wave speed) enter through the \emph{main coefficient} of the equation. The goal is to recover this coefficient
+from observations of a solution, made on the boundary or in an interior region over a finite time interval.
+
+Realistic media are heterogeneous, and they are often made of layers of different materials.
+In seismology and oil exploration, for example, the density changes sharply where the ground composition changes,
+as at a transition from sand to rock. Mathematically this means the main coefficient is \emph{discontinuous}:
+it has jump discontinuities across interfaces. These notes focus on this situation.
+
+\subsection{The model}
+Let $\Omega\subset\R^n$ be a bounded domain and $T>0$. Consider
+\begin{equation}\label{eq:general}
+\begin{cases}
+\partial_t^2 u-\displaystyle\sum_{i,j=1}^n\partial_i\big(a_{ij}(x)\,\partial_j u\big) = f(t,x), & (t,x)\in(0,T)\times\Omega,\\
+u(0,x)=u_0(x),\quad \partial_t u(0,x)=u_1(x), & x\in\Omega,\\
+B u = 0, & (t,x)\in(0,T)\times\partial\Omega,
+\end{cases}
+\end{equation}
+with $a_{ij}=a_{ji}\in L^\infty(\Omega)$ uniformly elliptic, $f\in L^2((0,T)\times\Omega)$, and initial data $(u_0,u_1)$.
+The boundary operator is either Dirichlet, $Bu=u|_{\partial\Omega}$, or Neumann, $Bu=\partial_\nu u|_{\partial\Omega}$.
+Equation \eqref{eq:general} models a wave in a heterogeneous anisotropic medium whose properties are encoded in $(a_{ij})$.
+
+The general anisotropic case is very hard; see Stolk's thesis \cite{Stolk2000} for the modelling and inversion
+of seismic data, including well-posedness for acoustic and elastic models with discontinuous coefficients.
+The usual simplification is an isotropic medium, $a_{ij}(x)=a(x)\delta_{ij}$, which gives the acoustic equation
+$\partial_t^2u-\Div(a\nabla u)=f$.
+
+
+
+\subsection{The inverse problems}
+\src{T13 Trabajo Propios}
+The main problem, in the isotropic case with Dirichlet data, is
+\begin{equation}\label{eq:main}
+\begin{cases}
+\partial_t^2 u-\Div(a(x)\nabla u) = f & \text{in } (0,T)\times\Omega,\\
+u = 0 & \text{on } (0,T)\times\partial\Omega,\\
+u(0)=u_0,\quad \partial_t u(0)=u_1 & \text{in }\Omega,
+\end{cases}
+\end{equation}
+\begin{quote}
+\textbf{(IP-a)} Recover $a(x)$ from the flux $\partial_\nu u$ on $(0,T)\times\partial\Omega$.
+\end{quote}
+A simpler model problem is to recover a zeroth-order coefficient (potential) $p$ in
+\begin{equation}\label{eq:potential}
+\partial_t^2 u-\Delta u+p(x)u=f \ \text{ in }(0,T)\times\Omega,\qquad u=0 \text{ on }(0,T)\times\partial\Omega,\qquad u(0)=u_0,\ \partial_tu(0)=u_1,
+\end{equation}
+\begin{quote}
+\textbf{(IP-p)} Recover $p(x)$ from $\partial_\nu u$ on $(0,T)\times\partial\Omega$.
+\end{quote}
+Both are \emph{single-measurement} problems: one solution, with one choice of $(u_0,u_1,f)$, is observed.
+The main interest is in (IP-a) when $a$ has a jump across an interface $\Gamma=\partial\Omega_1$,
+i.e.\ $a=a_1$ in $\Omega_1$ and $a=a_2$ in $\Omega_2$. In the 2013 thesis summary (\texttt{DOC}), the simplified version
+in which the medium is probed through the potential term was the planned first step.
+
+\begin{remark}
+Problem \eqref{eq:potential} is not a linearization of \eqref{eq:main}. It is the standard model problem: under the Bukhgeim--Klibanov method,
+after differentiating in time, the unknown appears in a zeroth-order term, instead of the first-order term $\Div(f\nabla u)$ produced by (IP-a).
+In the discontinuous setting, the relevant version of (IP-p) keeps the jumping coefficient in the principal part: $\partial_t^2u-\Div(a\nabla u)+pu=f$.
+\end{remark}
+
+\subsection{The transmission formulation}\label{sec:transmission}
+\src{T13 Background.tex; N16 \S2.1.1}
+Throughout, $\Omega\subset\R^n$, $n\ge2$, is a bounded domain, $\Omega_1\Subset\Omega$ is a subdomain with $C^1$ boundary $\Gamma=\partial\Omega_1$ (more regularity is assumed where stated), and $\Omega_2=\Omega\setminus\overline{\Omega_1}$.
+We write $\nu_1$ for the unit normal on $\Gamma$ pointing out of $\Omega_1$, $\nu_2=-\nu_1$, $\nu$ for the outward normal on $\partial\Omega$, and $g_i=g|_{\Omega_i}$ for a function $g$ on $\Omega$; ``piecewise $X$'' means $g_i\in X(\Omega_i)$, $i=1,2$.
+Let $a_{jk}$ be smooth in each $\overline{\Omega_i}$, with possible jumps across $\Gamma$, and let
+$\partial^{(i)}_{\nu_A}u_i:=\sum_{j,k}a^{(i)}_{jk}\,\partial_ku_i\,(\nu_i)_j$ be the conormal derivative from the side of $\Omega_i$.
+
+A weak solution of \eqref{eq:general} (with $u(t)\in H^1_0(\Omega)$ in the Dirichlet case, $H^1(\Omega)$ in the Neumann case) which is piecewise $H^2$ is exactly a solution of the \emph{transmission system}
+\begin{equation}\label{eq:transmission}
+\begin{cases}
+\partial_t^2u_i-\displaystyle\sum_{j,k}\partial_j\big(a_{jk}\partial_k u_i\big)=f & \text{in }(0,T)\times\Omega_i,\ i=1,2,\\
+u_1=u_2 & \text{on }(0,T)\times\Gamma,\\
+\partial^{(1)}_{\nu_A}u_1+\partial^{(2)}_{\nu_A}u_2=0 & \text{on }(0,T)\times\Gamma,\\
+Bu=0 & \text{on }(0,T)\times\partial\Omega,
+\end{cases}
+\end{equation}
+with the same initial conditions (Lemma~\ref{lem:equiv} in Appendix~\ref{app:transmission}; this is standard, see \cite[\S1.2, (4)]{BIMO2025}).
+In the isotropic case $a_{jk}=a\,\delta_{jk}$, which is the case studied from now on, the interface conditions read
+\begin{equation}\label{eq:TCiso}
+u_1=u_2,\qquad a_1\partial_{\nu_1}u_1+a_2\partial_{\nu_2}u_2=0\qquad\text{on }(0,T)\times\Gamma .
+\end{equation}
+The second condition is the continuity of the flux $a\partial_\nu u$; since $a$ jumps, $\partial_\nu u$ jumps as well, so $u$ is only piecewise smooth even for smooth data.
+
+\begin{remark}[Well-posedness and regularity]\label{rem:reg}
+For $a_i\in W^{1,\infty}(\Omega_i)$ the problem is well posed in $C([0,T];H^1)\cap C^1([0,T];L^2)$, with the hidden regularity $\partial_\nu u\in L^2((0,T)\times\partial\Omega)$ \cite[Thm.~4.1]{LLT1986}.
+The transmission form needs piecewise $H^2$ regularity, and the Bukhgeim--Klibanov argument needs more (piecewise $W^{2,\infty}$ regularity of $\partial_t^ku$, see (H4) in Section~\ref{sec:results}).
+Higher regularity requires compatibility conditions on the initial data; in particular $u_0$ must satisfy the flux condition in \eqref{eq:TCiso}. In the literature on transmission problems this regularity is \emph{assumed}: \cite[Thm.~1]{BMO2007} and \cite[Thm.~1.4]{BIMO2025} take $u\in H^1(0,T;L^\infty(\Omega))$ as a hypothesis.
+\end{remark}
+
+\subsection{Related work}\label{sec:related}
+
+\paragraph{Single-measurement coefficient inverse problems.}
+The use of Carleman estimates to prove uniqueness in coefficient inverse problems from a single measurement goes back to Bukhgeim and Klibanov
+\cite{BukhgeimKlibanov1981}; see also \cite{Klibanov1992,KlibanovMalinsky1991} and the monographs \cite{KlibanovTimonov2004,KlibanovLi2021}.
+For hyperbolic equations, the method yields Lipschitz stability once the Carleman estimate is global and the observation time is large.
+This was first shown by Puel and Yamamoto \cite{PuelYamamoto1996,PuelYamamoto1997} and Yamamoto \cite{Yamamoto1999} for Dirichlet data and Neumann measurements, and by Imanuvilov and Yamamoto
+\cite{ImanuvilovYamamoto2001CPDE,ImanuvilovYamamoto2001IP} for Neumann data and Dirichlet or interior measurements.
+Pointwise Carleman estimates suited to such arguments are given in \cite{Fu2006,FuYongZhang2007,KlibanovTimonov2004}.
+The systematic treatment is the monograph of Bellassoued and Yamamoto \cite{BellassouedYamamoto2017}.
+Uniqueness under minimal regularity of the coefficients relies on unique continuation \cite{Tataru1996}. When only an arbitrarily small part of the boundary is observed,
+stability is logarithmic \cite{Bellassoued2004log,BY2006}.
+
+\paragraph{Smooth main coefficients.}
+Determining the main coefficient adds a difficulty: the unknown enters the equation for the difference of two solutions through a first-order term.
+Two cases must be distinguished.
+When the unknown multiplies a second-order operator in non-divergence form, $\partial_t^2u+c^2(x)A(x,D)u=0$, the difference of two solutions solves an equation whose source is of order zero in the unknown. Lipschitz stability from one measurement then follows as for the potential (Bellassoued \cite{Bellassoued2004}; Bellassoued and Yamamoto \cite{BY2008}).
+In divergence form, $\partial_t^2u-\Div(a\nabla u)=0$, the source $\Div(f\nabla u)$ contains $\nabla f$.
+Imanuvilov and Yamamoto \cite[Thm.~1]{ImanuvilovYamamoto2003} obtained \emph{H\"older} stability from interior data $\partial_t^ju$, $j=2,3$, for $\partial_tu(0)=0$. They avoid $\nabla f$ by a Carleman estimate with right-hand side in $H^{-1}$ \cite[Prop.~2.1]{ImanuvilovYamamoto2003}, taken from \cite[Thm.~1.1]{Imanuvilov2002}, and use a first-order Carleman estimate for $Pv=A\cdot\nabla v+A_0v$ under $|A\cdot(x-x_0)|\ge\mu_0>0$ \cite[Prop.~2.2]{ImanuvilovYamamoto2003}.
+The H\"older exponent comes from terms produced by the time cut-off, which are bounded by an a priori constant.
+Klibanov and Yamamoto \cite[Thm.~1]{KlibanovYamamoto2006} were the first to obtain \emph{Lipschitz} stability for a principal term: for $u_{tt}=\Div(p\nabla u)$, $u_t(0)=0$, with $p,\partial_\nu p,\partial_\nu^2p$ known on $\partial\Omega$ and $\min_{\overline\Omega}(x-x_0)\cdot\nabla u_0>0$, they bound $\|p_1-p_2\|_{H^2(\Omega)}$ by $\partial_t^4$ of the differences of the Dirichlet and Neumann data on the \emph{whole} lateral boundary.
+Their proof reduces to non-divergence form via $U=pu$, works with $\partial_t^3$ and $\partial_t^4$ of the difference, and uses pointwise Carleman estimates for the Laplacian \cite[Lemmas~3.1--3.2]{KlibanovYamamoto2006}, for the first-order operator $u\mapsto\nabla u\cdot\nabla u_0$ (with a gain $\lambda^2$, \cite[Lemma~4.1]{KlibanovYamamoto2006}) and for a third-order operator \cite[Lemma~4.2]{KlibanovYamamoto2006}.
+The cut-off terms are controlled by an energy estimate that uses both lateral data \cite[Lemma~2.3]{KlibanovYamamoto2006}, an idea of Klibanov and Malinsky \cite{KlibanovMalinsky1991}; this is what replaces the a priori bound and gives Lipschitz stability.
+Bellassoued and Yamamoto \cite[\S5.6]{BellassouedYamamoto2017} replace this energy estimate by an observability inequality, which allows Neumann data on a sub-boundary $\Gamma_0$ only.
+In the latter, \cite[Thm.~5.8]{BellassouedYamamoto2017} proves $\|a-b\|_{H^1}\le C\|\partial_\nu\partial_t^2(u(a)-u(b))\|_{L^2(\Gamma_0\times(0,T))}$ for $\partial_t^2u=a^{-1}\Div(a^\gamma\nabla u)$ with $\partial_tu(0)=0$, under $|\nabla u_0\cdot(x-x_0)|>0$ with $x_0\notin\overline\Omega$.
+Its proof combines four ingredients: the equation for $\partial_t^2(u(a)-u(b))$; the observability inequality \cite[(5.81)]{BellassouedYamamoto2017}; a potential-energy identity at $t=0$ \cite[(5.89)]{BellassouedYamamoto2017}; and an $H^1$ first-order Carleman estimate \cite[(5.97)--(5.102)]{BellassouedYamamoto2017}.
+It is the smooth template for the argument of Section~\ref{sec:BKsketch}. For arbitrary boundary observation, the divergence-form problem has logarithmic stability \cite{BY2006}.
+
+\paragraph{Carleman estimates with discontinuous coefficients.}
+Coefficients with jump discontinuities fall outside the classical theory, which assumes at least Lipschitz coefficients.
+For parabolic equations, the first global Carleman estimate with a discontinuous diffusion coefficient required the observation to lie in the region of smaller diffusion \cite{DOP2002}.
+One-dimensional and layered cases were treated in \cite{BDLR2006}. Le Rousseau and Robbiano removed the sign condition on the jump for elliptic \cite{LRR2010} and parabolic \cite{LRR2011} operators in arbitrary dimension;
+the anisotropic elliptic case is \cite{LRL2013}. For the inverse problem, Benabdallah, Gaitan and Le Rousseau \cite[Thm.~2.9]{BGL2007} obtained Lipschitz stability for a diffusion coefficient that is \emph{constant on each connected component} of $\Omega_0,\Omega_1$ (finitely many unknown values), with $c_0-c_1\ge\Delta>0$ on the interface ($\Omega_0$ the inner domain). The data are $\partial_n\partial_ty$ on part of the boundary and $\Delta y(T')$ in $\Omega_0$ at a positive time $T'$; the initial datum is recovered with logarithmic stability.
+Since the unknown is piecewise constant, no $\nabla f$ appears. The difference of two solutions does not satisfy the homogeneous flux condition, so their Carleman estimate \cite[Thm.~1.2]{BGL2007} allows a flux jump $g$ on the interface, and the resulting interface terms are estimated by a stationary-phase argument in time.
+This is the closest parabolic counterpart of the problem studied here.
+
+For waves the situation is more rigid, because rays can be trapped near the interface. Lions \cite{Lions1988} proved exact controllability for a star-shaped inner domain whose wave speed is larger than the outer one ($a_1>a_2$).
+Gaussian-beam constructions show that some geometric and sign assumptions are needed \cite{MaciaZuazua2002,CastroZuazua2002}.
+Without any assumption on the geometry or on the sign of the jump, Filippas \cite{Filippas2022} proved quantitative unique continuation of logarithmic type by a local Carleman estimate and the propagation method of Laurent--L\'eautaud.
+Using eigenfunctions that concentrate exponentially near the interface (whispering gallery modes), he also showed that this logarithmic rate is optimal \cite{Filippas2023}. Microlocal sufficient conditions for controllability are in \cite{Gagnon2023}.
+Observability for rough coefficients, including interfaces meeting the boundary, was recently obtained by regularization and multipliers \cite{EIMO2026}, building on \cite{DehmanErvedoza2017,BDLR2024}.
+
+\paragraph{Inverse problems for transmission waves.}
+Baudouin, Mercado and Osses \cite{BMO2007} proved the first global Carleman estimate for the transmission wave equation and deduced Lipschitz stability for the potential from one Neumann measurement.
+Their setting is $\R^2$, constant speeds $a_1>a_2$ and a strictly convex inner domain. The weight is built from the Minkowski functional of $\Omega_1$, which is constant on the interface.
+The same construction works for Schr\"odinger equations in $\R^n$ \cite{BaudouinMercado2008}. Non-convex interfaces were treated in \cite{BGM2022} with weights built from the orthogonal projection onto $\Gamma$, under a smallness condition on $a_1/a_2-1$.
+The flat case with an explicit minimal observation time is \cite{Mercado2024}. Baudouin, Imba, Mercado and Osses \cite{BIMO2025} obtained a \emph{one-parameter} global Carleman estimate for coefficients $a_i$ that vary smoothly up to $\Gamma$, under a condition on the ratio $a_1/a_2$ on $\Gamma$, and the corresponding Lipschitz stability for the potential.
+A survey with open problems is \cite{Mercado2025}. Related results by other groups cover a damped transmission problem \cite{ZhaoZhang2023} and an inverse source problem with several nested interfaces \cite{JiangZhang2023}.
+For the KdV equation, the same programme has been carried out with a piecewise constant main coefficient \cite{Loyola2025}, and the principal coefficient of KdV has been recovered with Lipschitz stability \cite{BCCM2014}.
+
+\paragraph{The main coefficient with jumps.}
+For the problem considered here, recovering a main coefficient that jumps across $\Gamma$, the only result we are aware of is due to Riahi \cite{Riahi2015}.
+In $\R^2$, with $\Omega_1$ strictly convex and $a_j\in C^2(\overline{\Omega_j})$, it assumes that $a$ equals a known piecewise constant $c^*$ (with $c_1^*>c_2^*$) in a neighbourhood of $\Gamma$, and it uses \emph{two} measurements, one for each weight centre $x_k^*$.
+It proves the \emph{H\"older} estimate $\sum_j\|a_j-b_j\|_{H^1(\Omega_j)}\le C(\sum_k\|\partial_\nu(u_a^k-u_b^k)\|_{H^3(-T,T;L^2(\Gamma^+))})^\kappa$ \cite[Thm.~1.1]{Riahi2015}.
+Since $f=a-b$ vanishes near $\Gamma$, the first-order estimate \cite[Lemma~2.4]{Riahi2015} is applied to functions in $H^1_0(\Omega_j)$, and no interface terms arise. The $H^1$ version \cite[Lemma~3.1]{Riahi2015} follows by applying it to $f$ and to $\partial_jf$.
+The H\"older exponent again comes from bounding the cut-off terms a priori \cite[(1.14)]{Riahi2015}.
+Recovering the main coefficient itself, and allowing variable coefficients, are listed as open problems in \cite{Mercado2025}.
+A Lipschitz estimate from a single measurement, with coefficients varying up to the interface, is the natural target suggested by \cite{BIMO2025}.
+
+\paragraph{Reconstruction and other frameworks.}
+Global Carleman estimates also lead to globally convergent reconstruction algorithms. Examples are the Carleman-based reconstruction (C-bRec) method for the potential \cite{BdBE2013,BdBE2017}, for the wave speed \cite{BdBEO2021} and on networks \cite{BdBCV2023},
+and Klibanov's convexification \cite{KlibanovLi2021}. One-parameter weights are preferable there for numerical reasons, which motivates \cite{BIMO2025}.
+Numerical unique continuation in media with jumps is studied in \cite{BurmanPreussBeeck2025}.
+With many measurements (the Dirichlet-to-Neumann map) and finitely many unknowns, conditional Lipschitz stability holds for piecewise constant wave speeds on known \cite{BdHFS2016} or unknown polyhedral \cite{BdHFV2015} partitions, following the approach of \cite{AlessandriniVessella2005}.
+Following \cite{KlibanovYamamoto2006}, Ma and Zhai \cite[Thm.~1.1]{MaZhai2026} recover simultaneously a smooth principal coefficient $p$ (in $H^2$) and the initial displacement (in $H^1$) of $\partial_t^2u-\Div(p\nabla u)=0$, with Lipschitz stability, from Dirichlet and Neumann data on the whole boundary. They need a structural inequality \cite[(1.5)]{MaZhai2026} between the two unknown differences, because both enter the same initial value of the differentiated equation. Geophysical motivation for discontinuous media is discussed in \cite{Stolk2000}.
+
+
+
+\subsection{Aims and contributions of these notes}
+\src{T13, DOC}
+The original aims of the thesis were to survey stability results for recovering the main coefficient of an acoustic equation, and to study the case of a main coefficient with jump discontinuities.
+The approach is the Bukhgeim--Klibanov method, which needs two Carleman estimates adapted to the transmission problem:
+\begin{enumerate}[nosep,label=(\alph*)]
+\item a Carleman estimate for the hyperbolic transmission operator; this is now available \cite{BMO2007,BIMO2025}, and the computations of Sections~\ref{sec:lap}--\ref{sec:wave} are superseded by it;
+\item for (IP-a), a Carleman estimate for the first-order operator $f\mapsto\Div(f\nabla u_0)$ compatible with the transmission conditions.
+\end{enumerate}
+The contribution of these notes is (b), together with a precise account of what remains to obtain stability for (IP-a).
+
+\subsection{Organization}
+Section~\ref{sec:results} states the main results (Theorems~\ref{thmA}--\ref{thmE}), the planned results P1--P6 and Conjecture~\ref{conj:main}, with a discussion of hypotheses and consequences.
+Section~\ref{sec:first} proves the first-order Carleman estimate with transmission conditions (Theorems~\ref{thmA}--\ref{thmC}). Section~\ref{sec:lap} proves the two-parameter pointwise Carleman estimate for the Laplacian (Theorem~\ref{thmE}).
+Section~\ref{sec:wave} collects the unfinished computations towards a two-parameter pointwise estimate for $a(x)\partial_t^2-\Delta$ (P1, superseded).
+Section~\ref{sec:roadmap} collects the literature results needed for Conjecture~\ref{conj:main}, shows how they combine, and proves Theorem~\ref{thmD}. Section~\ref{sec:outline} lists the survey sections that were planned but never written. Appendix~\ref{app:transmission} proves the equivalence of the weak and transmission formulations.
+
+%===========================================================================
+%===========================================================================
+\section{Main results and planned results}\label{sec:results}
+This section states precisely what is proved in these notes (Theorems~\ref{thmA}--\ref{thmE}) and what remains to be proved (P1--P6), and discusses the consequences of each statement.
+The proofs are in Sections~\ref{sec:first}--\ref{sec:lap} and~\ref{sec:roadmap}; the statements here are self-contained.
+
+\subsection{Standing assumptions}\label{sec:standing}
+We use the notation of Section~\ref{sec:transmission}. For $0<\alpha_0<\alpha^0$ let
+\[
+\mathcal A(\alpha_0,\alpha^0)=\big\{a\in L^\infty(\Omega):\ a_i\in C^1(\overline{\Omega_i}),\ \alpha_0\le a\le\alpha^0\big\}.
+\]
+For a positive $K\in C^1(\Gamma)$ and a fixed function $a^*$ on a neighbourhood of $\partial\Omega$, the \emph{class with known jump ratio} is
+\[
+\mathcal A_K=\big\{a\in\mathcal A(\alpha_0,\alpha^0):\ a_1=K\,a_2\ \text{on }\Gamma,\ a=a^*\ \text{near }\partial\Omega\big\}.
+\]
+When the weight of \cite{BIMO2025} is used, $\Omega_1$ is strictly convex with $C^3$ boundary, $x_1,x_2\in\Omega_1$ are two distinct points, and $\mu^{x_i}$ is the weight centred at $x_i$ (Section~\ref{sec:tools}): it is continuous, constant on $\Gamma$, and its normal derivative jumps by the factor $\gamma>1$ across $\Gamma$.
+
+\subsection{Main results}\label{sec:mainresults}
+
+\begin{mainthm}[First-order Carleman estimate with transmission conditions; Proposition~\ref{prop:first}]\label{thmA}
+Let $\Omega_1$ be strongly star-shaped with respect to $x_0\in\Omega_1$, with transversal rays: $(x-x_0)\cdot\nu_1(x)>0$ on $\Gamma$ (Definition~\ref{def:star}). Let
+\begin{enumerate}[nosep,label=(\roman*)]
+\item $f\in L^\infty(\Omega)$ be piecewise $H^1$, with $f=0$ on $\partial\Omega$;
+\item $u$ be piecewise $W^{2,\infty}$;
+\item $K\in C^1(\Gamma)$ with $M^{-1}\le K\le M$, and on $\Gamma$
+\begin{equation}\label{eq:thmA-TC}
+f_1=K f_2,\qquad f_1\partial_{\nu_1}u_1+f_2\partial_{\nu_2}u_2=0 ;
+\end{equation}
+\item $\rho\in C(\overline\Omega)$ be piecewise $C^1$, with the one-sided condition $\nabla u\cdot\nabla\rho\ge c_0>0$ a.e.\ in $\Omega$.
+\end{enumerate}
+Then there are $\tau_0,C>0$, depending on $M$, $c_0$, $\|K\|_{C^1}$, the piecewise $W^{2,\infty}$ norm of $u$, the piecewise $C^1$ norm of $\rho$ and the geometry of $\Gamma$ relative to $x_0$, such that for all $\tau\ge\tau_0$
+\begin{equation}\label{eq:thmA}
+\tau^2\int_\Omega|f|^2e^{2\tau\rho}\dd x\le C\int_\Omega|\Div(f\nabla u)|^2e^{2\tau\rho}\dd x .
+\end{equation}
+Here $\Div(f\nabla u)$ is computed piecewise; by the flux condition in \eqref{eq:thmA-TC} it coincides with the distributional divergence on $\Omega$.
+\end{mainthm}
+
+\noindent\textbf{Discussion.}
+\begin{enumerate}[label=(\alph*),leftmargin=2em]
+\item \emph{What is new.} For smooth coefficients the estimate is \cite[Prop.~2.2]{ImanuvilovYamamoto2003} (with $\tau$ instead of $\tau^2$), \cite[(5.93)]{BellassouedYamamoto2017} and \cite[Lemma~4.1]{KlibanovYamamoto2006} (pointwise, with the gain $\lambda^2$). For piecewise smooth coefficients, \cite[Lemma~2.4]{Riahi2015} proves it only for $f_j\in H^1_0(\Omega_j)$, i.e.\ for $f$ vanishing on $\Gamma$, so that no interface terms appear. Theorem~\ref{thmA} allows $f\ne0$ on $\Gamma$. We have not found this case in the literature: \cite{BMO2007,BIMO2025,Mercado2024} treat only the potential, and in the parabolic problem of \cite{BGL2007} the unknown is piecewise constant.
+\item \emph{The power of $\tau$.} The proof in Section~\ref{sec:first} produces only $\int|f|^2$ terms and products $f\,\Div(f\nabla u)$, so Cauchy--Schwarz gives $\tau^2$ (Step~6). This is the power needed when closing the argument without a positive power of $s$ in the energy at $t=0$ (\cite[Lemma~5.5]{BellassouedYamamoto2017}; \cite[Rem.~4.1]{KlibanovYamamoto2006} stresses that this extra power is crucial).
+\item \emph{The interface relations \eqref{eq:thmA-TC}.} They are used only in Step~2, to rewrite the trace term
+\[\int_\Gamma(|f_1|^2\partial_{\nu_1}u_1+|f_2|^2\partial_{\nu_2}u_2)e^{2\tau\rho}\dd\sigma\]
+as an integral of $f_1f_2$, which the sign-preserving extensions (Steps~3--4) turn into volume integrals with the right sign. Without them, a trace term of size $\tau\int_\Gamma|f|^2$ remains, which is not controlled. In the application both relations hold automatically (Theorem~\ref{thmC}).
+\item \emph{The one-sided sign condition.} A condition on $|\nabla u\cdot\nabla\rho|$ is not enough: since $\nabla u$ and $\nabla\rho$ jump across $\Gamma$, the sign could differ on the two sides and the leading terms cancel (Remark~\ref{rem:rho}). Only continuity of $\rho$ is needed, so the weight $\mu^{x_1}$ of \cite{BIMO2025}, whose gradient jumps, is allowed.
+\item \emph{Geometry.} Strong star-shapedness with transversal rays is used only to build the extensions of $f_1$ into $\Omega_2$ and of $f_2$ into $\Omega_1$ along rays from $x_0$. Convex $\Omega_1$ qualify with any $x_0$, which matches the convexity required by \cite{BMO2007,BIMO2025}. The dimension $n\ge2$ enters only through the spherical coordinates; for $n=1$ the interface is a point and the argument is simpler.
+\end{enumerate}
+
+\begin{mainthm}[Localized version; Proposition~\ref{prop:local}]\label{thmB}
+Under the hypotheses of Theorem~\ref{thmA}, but with the sign condition (iv) assumed only in $\Omega\setminus B$, $B=B_\varepsilon(x_1)\Subset\Omega_1$, there are $\tau_0,C>0$ such that for $\tau\ge\tau_0$
+\[
+\tau^2\int_{\Omega\setminus B}|f|^2e^{2\tau\rho}\le C\int_\Omega|\Div(f\nabla u)|^2e^{2\tau\rho}+C\tau^2\int_B|f|^2e^{2\tau\rho}.
+\]
+\end{mainthm}
+
+\noindent\textbf{Discussion.}
+The weights of \cite{BIMO2025} are built from the Minkowski functional of $\Omega_1-x_1$ and are cut off near $x_1$, where $\nabla\mu^{x_1}$ vanishes; so the sign condition cannot hold on a ball around $x_1$. The ball term has the same power of $\tau$ as the left-hand side. It is removed by a second weight $\mu^{x_2}$, $x_2\ne x_1$, which dominates $\mu^{x_1}$ on $B_\varepsilon(x_1)$ and vice versa \cite[(88)--(93)]{BIMO2025}. This requires the sign condition for \emph{both} weights, which is the origin of target P3.
+
+\begin{mainthm}[Structure of the admissible class; Lemmas~\ref{lem:ratio}--\ref{lem:nondeg}]\label{thmC}
+Let $a,b\in\mathcal A(\alpha_0,\alpha^0)$ and let $u_0$ be piecewise $C^1$, satisfying the flux condition for both coefficients:
+$a_1\partial_{\nu_1}u_{0,1}+a_2\partial_{\nu_2}u_{0,2}=0$ and $b_1\partial_{\nu_1}u_{0,1}+b_2\partial_{\nu_2}u_{0,2}=0$ on $\Gamma$.
+\begin{enumerate}[nosep,label=(\roman*)]
+\item If $\partial_{\nu_1}u_{0,1}\ne0$ on $\Gamma$, then $a_1/a_2=b_1/b_2=:K$ on $\Gamma$, $\alpha_0/\alpha^0\le K\le\alpha^0/\alpha_0$, and $f=a-b$ satisfies \eqref{eq:thmA-TC} with $u=u_0$.
+\item If $\rho=\mu^{x_1}$ and $\nabla u_{0,i}\cdot\nabla\rho_i\ge c_0>0$ near $\Gamma$ in each $\Omega_i$, then $\partial_{\nu_1}u_{0,1}\ge c_0/\|\nabla\rho_1\|_\infty>0$ on $\Gamma$, so (i) applies.
+\end{enumerate}
+\end{mainthm}
+
+\noindent\textbf{Discussion.}
+\begin{enumerate}[label=(\alph*),leftmargin=2em]
+\item \emph{The class $\mathcal A_K$ is forced by the method.} The Bukhgeim--Klibanov argument needs $u_a$ and $u_b$ to be piecewise regular up to $\Gamma$ (Remark~\ref{rem:reg}), which requires $u_0$ to satisfy the flux condition for $a$ and for $b$. The sign condition needed in Theorem~\ref{thmA} gives $\partial_\nu u_0\neq0$ on $\Gamma$ by (ii). Then (i) shows that $a$ and $b$ have the same jump ratio. So, with one smooth initial datum, (IP-a) can only be posed in a class with a known ratio $a_1/a_2$ on $\Gamma$. The restriction comes from the regularity required by the method, not from the inverse problem itself.
+\item \emph{Comparison.} The class $\mathcal A_K$ is larger than the class of \cite{Riahi2015}, where $a$ equals a known piecewise constant near $\Gamma$ (which in particular fixes the ratio). The values of $a$ on $\Gamma$, and its variation up to $\Gamma$, are unknown in $\mathcal A_K$.
+\item \emph{The interface relations are automatic.} By (i), the hypotheses \eqref{eq:thmA-TC} of Theorem~\ref{thmA} hold for $f=a-b$ and $u=u_0$. In the parabolic problem of \cite{BGL2007}, where the ratio is not fixed, the difference of two solutions has a flux defect on the interface \cite[(TC2)]{BGL2007} that must be estimated separately (by stationary phase); in $\mathcal A_K$ this defect is absent.
+\item \emph{The flux condition on $u_0$ does not depend on $a\in\mathcal A_K$}: it reads $K\partial_{\nu_1}u_{0,1}=\partial_{\nu_1}u_{0,2}$. So one datum $u_0$ serves for the whole class, which is what P3 requires.
+\end{enumerate}
+
+\begin{mainthm}[Initial datum near the interface; Lemma~\ref{lem:u0near}]\label{thmD}
+Let $\Omega_1$ be strictly convex with $C^3$ boundary, $x_1\in\Omega_1$, $p$ the Minkowski functional of $\Omega_1-x_1$, and $\pi(x)\in\Gamma$ the point of $\Gamma$ on the ray from $x_1$ through $x$. Let $K\in C^2(\Gamma)$ be positive. In a neighbourhood $N$ of $\Gamma$ set
+\[
+u_0=p^2\ \text{ in }\Omega_1\cap N,\qquad u_0=1+K(\pi(x))\,(p^2-1)\ \text{ in }\Omega_2\cap N.
+\]
+Then $u_0$ is piecewise $C^2$, continuous across $\Gamma$, satisfies $a_1\partial_{\nu_1}u_{0,1}+a_2\partial_{\nu_2}u_{0,2}=0$ on $\Gamma$ for every $a\in\mathcal A_K$, and $\nabla u_0\cdot\nabla\mu^{x_1}\ge c_0>0$ in $N$ (after shrinking $N$).
+\end{mainthm}
+
+\noindent\textbf{Discussion.}
+The datum is not tied to the weight, so no relation between $K$ and the jump factor $\gamma$ of the weight is needed (the naive choice $u_0=\mu^{x_1}$ works only if $K\equiv\gamma$; Remark~\ref{rem:class}).
+Near $\Gamma$ the gradients $\nabla\mu^{x_1}$ and $\nabla\mu^{x_2}$ are both normal to $\Gamma$ with the same orientation, so the same $u_0$ works for both weights there. The interior of $\Omega_1$ is the remaining part of P3.
+
+\begin{mainthm}[Two-parameter Carleman estimate for the Laplacian; Lemma~\ref{lem:lap}, Corollary~\ref{cor:lapu}]\label{thmE}
+Let $\phi\in C^3(\overline\Omega)$ have Hessian $\ge\mu_*>0$ and $|\nabla\phi|\ge c>0$, $\psi=e^{\lambda\phi}$, $\tilde C=e^{s\psi}$, $\lambda\ge1$. There are $s_0,C>0$ such that for $s\ge s_0$ and $u\in C^2$, with $v=\tilde Cu$,
+\[
+(\Delta u)^2\tilde C^2\ \ge\ \tfrac{\mu_*}{3}\big(s\lambda\psi|\nabla v|^2+s^3\lambda^3\psi^3|\nabla\phi|^2v^2\big)+\Div W,\qquad |W|\le C\big(s\lambda\psi|\nabla v|^2+s^3\lambda^3\psi^3v^2\big).
+\]
+\end{mainthm}
+
+\noindent\textbf{Discussion.}
+This is a known pointwise estimate \cite{FursikovImanuvilov1996}, included because the 2013--2016 drafts prove it; strict convexity replaces the usual large-$\lambda$ argument. It is not needed on the route of Section~\ref{sec:BKsketch}. It would be needed (with second derivatives, as in \cite[Lemmas~3.1--3.2]{KlibanovYamamoto2006}) if the argument of \cite{KlibanovYamamoto2006} were followed instead, and it has no interface version here.
+
+\subsection{Planned results and conjecture}\label{sec:planned}
+The planned results are the ingredients of the Bukhgeim--Klibanov argument of Section~\ref{sec:BKsketch}, which is the transmission version of the proof of \cite[Thm.~5.8]{BellassouedYamamoto2017}.
+In the statements, $\varphi=\mu^{x_1}(x)-\beta t^2$ is the weight of \cite[Thm.~1.5]{BIMO2025}, the coefficient $a$ satisfies the assumptions (A.1)--(A.4) of \cite{BIMO2025} (Section~\ref{sec:tools}), and $L_qv=\partial_t^2v-\Div(a\nabla v)+qv$.
+
+\subsubsection*{P1. Two-parameter pointwise Carleman estimate for $a\partial_t^2-\Delta$ (Section~\ref{sec:wave})}
+\textbf{Status:} partial (the conjugation and the term $z_1z_3$; $z_1z_2$ started; gradient, zeroth-order and interface terms missing). \textbf{Superseded} by \cite[Thm.~2]{BMO2007} and \cite[Thm.~1.5]{BIMO2025} (Theorem~\ref{thm:BIMOcarl}); it will be cited, not completed.
+
+\subsubsection*{P2a. Potential energy at $t=0$ (Proposition~\ref{prop:P2a})}
+\emph{Statement.} Under the assumptions of \cite[Thm.~1.5]{BIMO2025}, let $v$ satisfy the transmission conditions, $\partial_tv(0)=0$, and let $z=e^{s\varphi}v$. Then
+\[
+\int_\Omega a\,|\nabla z(0)|^2\dd x\le C\Big(\iint e^{2s\varphi}|L_qv|^2+s\iint_{(-T,T)\times\Gamma_0}e^{2s\varphi}|\partial_\nu v|^2\Big)+C\mathcal R(v),
+\]
+with $\mathcal R(v)$ the remainder terms of \cite[Thm.~1.5]{BIMO2025}.
+\emph{Status:} not started; moderate, probably easy. Smooth case: \cite[(5.89)--(5.91)]{BellassouedYamamoto2017} (multiply the equation for $z$ by $2\partial_tz$ and integrate over $(-T,0)\times\Omega$). With transmission, the integration by parts in $x$ leaves the interface term
+\[-\int_{-T}^0\!\!\int_\Gamma 2\partial_tz\,(a_1\partial_{\nu_1}z_1+a_2\partial_{\nu_2}z_2)\dd\sigma\dd t.\]
+ Since $v$ satisfies the flux condition and $\varphi$ is continuous, $a_1\partial_{\nu_1}z_1+a_2\partial_{\nu_2}z_2=s\,c\,z$ with $c=a_1\partial_{\nu_1}\mu_1+a_2\partial_{\nu_2}\mu_2=a_2(K-\gamma)\partial_{\nu_1}\mu_1$ (Theorem~\ref{thm:BIMOweight}). The interface term is then $-s\int_\Gamma c\,|z(0)|^2$ (the cut-off kills $t=-T$). By (A.3), $K<\gamma$, so $c<0$ and this term is \emph{non-negative}: it can be dropped, or kept as an extra $s\int_\Gamma|z(0)|^2$ on the left. So the transmission version should follow from the smooth computation; it remains to write it with the remainder terms of \cite{BIMO2025}.
+\emph{Consequence:} this is the place where the unknown enters for (IP-a), since $\partial_t^2(u_a-u_b)(0)=\Div(f\nabla u_0)$ (Step~3 of Section~\ref{sec:BKsketch}).
+
+\subsubsection*{P2b. $H^1$ first-order estimate with transmission (Proposition~\ref{prop:P2b})}
+\emph{Statement.} Under the hypotheses of Theorem~\ref{thmB}, with $u$ piecewise $W^{3,\infty}$, $f$ piecewise $H^2$ with $f=\partial_\nu f=0$ on $\partial\Omega$, and $g=\Div(f\nabla u)\in H^1(\Omega)$:
+\[
+\tau^2\int_{\Omega\setminus B}\big(|\nabla f|^2+|f|^2\big)e^{2\tau\rho}\le C\int_\Omega\big(|\nabla g|^2+\tau^2|g|^2\big)e^{2\tau\rho}+C\tau^2\int_B\big(|\nabla f|^2+|f|^2\big)e^{2\tau\rho},
+\]
+with piecewise gradients of $f$.
+\emph{Status:} not started; \textbf{main difficulty}. Smooth case: \cite[Lemma~5.5]{BellassouedYamamoto2017}, which applies the $L^2$ estimate to each $\partial_jf$; $f=0$ near $\Gamma$: \cite[Lemma~3.1]{Riahi2015}. With $f\ne0$ on $\Gamma$, $\partial_jf$ satisfies no interface relation. Plan: tangential derivatives satisfy \eqref{eq:thmA-TC} up to lower-order terms, so Theorem~\ref{thmA} applies to them; near $\Gamma$ the normal derivative is recovered pointwise from $g=\partial_\nu u\,\partial_\nu f+\nabla_\Gamma u\cdot\nabla_\Gamma f+f\Delta u$, since $\partial_\nu u\ne0$ there (Theorem~\ref{thmC}(ii)).
+\emph{Consequence:} this is the estimate that absorbs the $\nabla f$ term of the source $\Div(f\nabla\partial_t^2u_b)$ (Step~5); without it the argument does not close for a divergence-form principal coefficient.
+
+\subsubsection*{P2c. Control of the cut-off terms (observability)}
+\emph{Statement.} For $T>T^*$, solutions $w$ of the transmission problem with $\partial_t^2w-\Div(a\nabla w)=F$, $w=0$ on $\partial\Omega$, $\partial_tw(0)=0$, satisfy
+\[
+\|w(0)\|_{H^1(\Omega)}\le C\big(\|\partial_\nu w\|_{L^2((-T,T)\times\Gamma_0)}+\|F\|_{L^1(-T,T;L^2(\Omega))}\big).
+\]
+\emph{Status:} in the literature for $a_1\ge a_2$ and star-shaped $\Omega_1$ \cite{Lions1988}, by multipliers; to be stated precisely for variable jumps. If Dirichlet and Neumann data on all of $\partial\Omega$ are allowed, an energy estimate as in \cite[Lemma~2.3]{KlibanovYamamoto2006} suffices; for the transmission problem it only needs the interface terms to cancel, which they do. Effort: low.
+\emph{Consequence:} it decides between H\"older and Lipschitz. Without it, the cut-off terms are bounded by an a priori constant, which gives a H\"older estimate as in \cite{ImanuvilovYamamoto2003,Riahi2015}; with it, they are absorbed and the estimate is Lipschitz \cite{KlibanovYamamoto2006}, \cite[(5.81)--(5.82)]{BellassouedYamamoto2017}.
+
+\subsubsection*{P3. Admissible initial datum for two weights}
+\emph{Statement.} There is $u_0$, piecewise $C^3$, continuous across $\Gamma$, with $K\partial_{\nu_1}u_{0,1}=\partial_{\nu_1}u_{0,2}$ on $\Gamma$, $u_0=0$ near $\partial\Omega$ (or a fixed Dirichlet datum), and
+$\nabla u_0\cdot\nabla\mu^{x_i}\ge c_0>0$ in $\Omega\setminus B_\varepsilon(x_i)$, $i=1,2$.
+\emph{Status:} partial; near $\Gamma$ done (Theorem~\ref{thmD}). Remaining: the interior of $\Omega_1$, where $\nabla\mu^{x_1}$ and $\nabla\mu^{x_2}$ point in different directions (moderate; a geometric check).
+\emph{Fallbacks:} two measurements, one per weight, as in \cite{Riahi2015}; or several data $u_0^k$ with $\bigcap_k\{\nabla u_0^k\cdot\nabla\mu^{x_i}\le0\}=\emptyset$, as in \cite[Cor.~5.1]{BellassouedYamamoto2017}.
+\emph{Consequence:} with a global $u_0$ the result uses a single measurement.
+
+\subsubsection*{P4. Regularity (Remark~\ref{rem:reg})}
+\emph{Statement (H4).} $\partial_t^ku_b$ is piecewise $W^{2,\infty}$ for $k\le3$, with a uniform bound $M_1$, and $f=a-b$ is piecewise $H^2$.
+\emph{Status:} not started; it will be assumed, as in \cite{BMO2007,BIMO2025,KlibanovYamamoto2006}. A proof would combine time regularity from energy estimates (with compatibility conditions on $u_0$) and elliptic transmission regularity in space. Effort: moderate.
+
+\subsubsection*{P5. Main target}
+\begin{conjecture}\label{conj:main}
+Let $\Omega_1$ be strictly convex with $C^3$ boundary, and let $a,b\in\mathcal A_K$ satisfy (A.1)--(A.4) of \cite{BIMO2025}, $\|a_i\|_{C^2(\overline{\Omega_i})},\|b_i\|_{C^2(\overline{\Omega_i})}\le m$, and $a=b$, $\partial_\nu a=\partial_\nu b$ on $\partial\Omega$.
+Let $u_0$ be as in P3, $u_1=0$, with the same Dirichlet datum for both problems, and assume (H4). Let $\Gamma_0\subset\partial\Omega$ be the observation region of \cite[Thm.~1.4]{BIMO2025} for the two weights. Then for $T$ large there is $C=C(\Omega,\Omega_1,K,m,M_1,u_0,T)$ such that
+\[
+\|a_1-b_1\|_{H^1(\Omega_1)}+\|a_2-b_2\|_{H^1(\Omega_2)}\le C\,\|\partial_\nu\partial_t^2(u_a-u_b)\|_{L^2((0,T)\times\Gamma_0)}.
+\]
+\end{conjecture}
+\noindent\textbf{Discussion.}
+\begin{enumerate}[label=(\alph*),leftmargin=2em]
+\item \emph{Proof plan.} Section~\ref{sec:BKsketch} shows that the conjecture follows from \cite[Thm.~1.5]{BIMO2025}, the two-weight argument of \cite[\S3]{BIMO2025}, Theorems~\ref{thmA}--\ref{thmC}, P2a--P2c, P3 and P4. P2b is the main difficulty.
+\item \emph{Comparison with \cite{Riahi2015}.} The conjecture would give Lipschitz instead of H\"older stability, one measurement instead of two (if P3 holds globally), any $n\ge2$ instead of $\R^2$, and coefficients varying up to $\Gamma$ with unknown values there, at the price of a known ratio $a_1/a_2$ on $\Gamma$ (forced by the method, Theorem~\ref{thmC}).
+\item \emph{The norm.} The piecewise $H^1$ norm is the one obtained in the smooth case \cite[Thm.~5.8]{BellassouedYamamoto2017} and in \cite[Thm.~1.1]{Riahi2015}; \cite{KlibanovYamamoto2006} obtain $H^2$ with Cauchy data on the whole boundary.
+\item \emph{Weaker versions.} Without P2c the same argument gives a H\"older estimate; without a global P3 it gives the estimate with two measurements.
+\end{enumerate}
+
+\subsubsection*{P6. Survey sections of the thesis}
+Well-posedness, energy estimates, single versus multiple observations, counterexamples (Section~\ref{sec:outline}).
+\textbf{Status:} not written; not needed for the research results.
+
+%===========================================================================
+\section{A first-order Carleman estimate with transmission conditions}\label{sec:first}
+\src{N16 \S3 ``Carleman de Primer Orden''; T13 demo\_car1.tex}
+
+\subsection{Motivation}
+In the Bukhgeim--Klibanov method for (IP-a), take two coefficients $a,b$ with solutions $u_a,u_b$ sharing the same data.
+The difference $y=u_a-u_b$ satisfies $\partial_t^2y-\Div(a\nabla y)=\Div\big((a-b)\nabla u_b\big)$.
+After differentiating in time and evaluating at $t=0$, the unknown $f:=a-b$ appears through the first-order expression
+$\Div(f\nabla u)$ with $u=u_b(0)=u_0$. The method then needs an estimate of $f$ in terms of $\Div(f\nabla u)$, with the Carleman weight
+$e^{2\tau\rho}$ used for the hyperbolic estimate. For smooth coefficients this is \cite[Prop.~2.2]{ImanuvilovYamamoto2003}; its $H^1$ version is in \cite[(5.97)--(5.102)]{BellassouedYamamoto2017}.
+The point here is to allow $f$ and $u$ to jump across $\Gamma$, with $f\neq0$ on $\Gamma$.
+
+\begin{definition}[Strongly star-shaped domain]\label{def:star}
+A domain $\Lambda\subset\R^n$ is \emph{strongly star-shaped} with respect to $x_0\in\operatorname{int}\Lambda$ if the map
+$\partial\Lambda\to S^{n-1}$, $x\mapsto \frac{x-x_0}{|x-x_0|}$, is a bijection.
+For $\omega\in S^{n-1}$ let $y(\omega)$ be the unique point of $\partial\Lambda$ on the ray $\{x_0+\lambda\omega:\lambda\ge0\}$.
+\end{definition}
+
+\begin{proposition}[First-order Carleman estimate with transmission conditions]\label{prop:first}
+Let $n\ge2$. Let $\Omega_1\Subset\Omega$ have a $C^1$ boundary $\Gamma$ and be strongly star-shaped with respect to $x_0\in\Omega_1$,
+with transversal rays: $(x-x_0)\cdot\nu_1(x)>0$ on $\Gamma$ (so $\omega\mapsto y(\omega)$ is $C^1$ on $S^{n-1}$). Convex $\Omega_1$ qualify, with any $x_0\in\Omega_1$. Let $f\in L^\infty(\Omega)$ with $f_i\in H^1(\Omega_i)$, $f=0$ on $\partial\Omega$,
+and assume
+\[
+f_1=K\,f_2\ \text{ on }\Gamma,\qquad K\in C^1(\Gamma),\qquad \tfrac1M\le K\le M .
+\]
+Let $u$ with $u_i\in W^{2,\infty}(\Omega_i)$ satisfy the transmission condition
+\begin{equation}\label{eq:transf}
+f_1\,\partial_{\nu_1}u_1+f_2\,\partial_{\nu_2}u_2=0\quad\text{on }\Gamma.
+\end{equation}
+Let $\rho\in C(\overline\Omega)$ with $\rho_i\in C^1(\overline{\Omega_i})$, and assume the \emph{one-sided} condition
+\begin{equation}\label{eq:sign}
+\nabla u\cdot\nabla\rho\ \ge\ c_0>0\quad\text{a.e.\ in }\Omega .
+\end{equation}
+Then there exist $\tau_0>0$ and $C>0$ such that for all $\tau\ge\tau_0$
+\begin{equation}\label{eq:first}
+\tau^2\int_\Omega |f|^2\e\dd x\ \le\ C\int_\Omega\big|\Div(f\nabla u)\big|^2\e\dd x,
+\end{equation}
+where $\Div(f\nabla u)$ is computed piecewise. By \eqref{eq:transf}, this coincides with the distributional divergence in $\Omega$.
+\end{proposition}
+
+\begin{remark}\label{rem:rho}
+(i) The sign condition \eqref{eq:sign} must be one-sided. Since $\nabla u$ jumps across $\Gamma$, a condition on $|\nabla u\cdot\nabla\rho|$ allows opposite signs in $\Omega_1$ and $\Omega_2$, and then the leading terms in \eqref{eq:keyterm} can cancel.
+(ii) The weight $\rho$ only needs to be continuous across $\Gamma$, because every integration by parts is done in each subdomain. This allows the weight $\mu^{x_1}$ of \cite{BIMO2025}, whose gradient jumps across $\Gamma$.
+\end{remark}
+
+\subsection{Remarks on the hypotheses}
+\begin{enumerate}
+\item The result is meant for $f=a-b$, the difference of two admissible main coefficients. If both coefficients satisfy the
+transmission conditions with a common initial datum, then so does $f$.
+\item The hypothesis $f=0$ on $\partial\Omega$ is reasonable when the coefficient is known on the boundary: all admissible
+coefficients share these boundary values, so their differences vanish there.
+\item The function $K$ exists because the transmission condition holds for both coefficients with a common initial datum $u_0$.
+This forces a proportionality between the coefficients on the two sides of $\Gamma$, with a constant tied to the normal derivatives of $u_0$.
+The bounds on $K$ follow from the upper and lower bounds on the coefficients.
+\end{enumerate}
+
+\subsection{The hypotheses are automatic in the application (2026)}
+Remark 3 can be made precise. The two lemmas below show that, when the
+proposition is applied with $f=a-b$, $u=u_0$ and $\rho=\mu^{x_1}$ (the weight of \cite{BIMO2025}), the hypotheses on $K$ and on $\partial_\nu u$ hold automatically.
+
+\begin{lemma}[The jump ratio is fixed by the data]\label{lem:ratio}
+Let $a,b$ be admissible ($a_i,b_i\in C^1(\overline{\Omega_i})$, $\alpha_0\le a,b\le\alpha^0$), and let $u_0$ be piecewise $C^1$, satisfying the flux condition
+for both coefficients: $a_1\partial_{\nu_1}u_{0,1}+a_2\partial_{\nu_2}u_{0,2}=0$ and $b_1\partial_{\nu_1}u_{0,1}+b_2\partial_{\nu_2}u_{0,2}=0$ on $\Gamma$.
+If $\partial_{\nu_1}u_{0,1}\ne0$ on $\Gamma$, then $K:=a_1/a_2=b_1/b_2$ on $\Gamma$. Moreover $f=a-b$ satisfies $f_1=Kf_2$ and
+$f_1\partial_{\nu_1}u_{0,1}+f_2\partial_{\nu_2}u_{0,2}=0$ on $\Gamma$, $K\in C^1(\Gamma)$, and $\alpha_0/\alpha^0\le K\le\alpha^0/\alpha_0$.
+\end{lemma}
+\begin{proof}
+Since $\nu_2=-\nu_1$, both conditions read $c_1\partial_{\nu_1}u_{0,1}=c_2\partial_{\nu_1}u_{0,2}$ ($c=a,b$). Dividing gives
+$a_1/a_2=\partial_{\nu_1}u_{0,2}/\partial_{\nu_1}u_{0,1}=b_1/b_2$. Then $f_1=K(a_2-b_2)=Kf_2$, and subtracting the two flux conditions gives the one for $f$.
+\end{proof}
+
+\begin{lemma}[The sign condition forces non-degeneracy on $\Gamma$]\label{lem:nondeg}
+Let $\rho=\mu^{x_1}$ and $u$ piecewise $C^1$ up to $\Gamma$ with $\nabla u_i\cdot\nabla\rho\ge c_0>0$ near $\Gamma$ in each $\Omega_i$.
+Then $\partial_{\nu_1}u_1\ge c_0/\|\nabla\rho_1\|_\infty>0$ on $\Gamma$.
+\end{lemma}
+\begin{proof}
+By \cite[Prop.~2.1, (28) and (30)]{BIMO2025}, $\rho$ is constant on $\Gamma$ and $\partial_{\nu_1}\rho_1\ge2/\mathrm{diam}(\Omega)>0$, so $\nabla\rho_1=(\partial_{\nu_1}\rho_1)\nu_1$ on $\Gamma$.
+Hence $\partial_{\nu_1}u_1\,\partial_{\nu_1}\rho_1=\nabla u_1\cdot\nabla\rho_1\ge c_0$ on $\Gamma$, by continuity.
+\end{proof}
+
+\begin{remark}[Admissible class]\label{rem:class}
+By Lemma~\ref{lem:ratio}, the admissible class for (IP-a) must fix the jump ratio: $\mathcal A_K=\{a:\ a_1/a_2=K\text{ on }\Gamma\}$, with $K$ known.
+For $\rho=\mu^{x_1}$, the normal derivative of $\rho$ jumps by the constant factor $\gamma$ \cite[(29)]{BIMO2025}. So the choice $u_0=\mu^{x_1}$ satisfies the flux condition for $a$ only when $K\equiv\gamma$. However, $u_0$ need not be the weight itself; Lemma~\ref{lem:u0near} removes this restriction near $\Gamma$.
+\end{remark}
+
+\subsection{Proof}
+The idea follows Bellassoued--Yamamoto: write $\Div(f\nabla u)=\nabla f\cdot\nabla u+f\Delta u$ in each $\Omega_i$, and treat the
+interface terms separately, since this decomposition fails across $\Gamma$.
+
+\paragraph{Step 1: basic identity.}
+In each $\Omega_i$, integrating by parts,
+\begin{align*}
+\int_{\Omega_i}\Div(f_i\nabla u_i)\,f_i\,\e
+&=\int_{\Omega_i}\big(f_i\Delta u_i+\nabla f_i\cdot\nabla u_i\big)f_i\,\e\\
+&=-\int_{\Omega_i}f_i\,\Div\big(f_i\nabla u_i\,\e\big)+\int_{\Omega_i}|f_i|^2\Delta u_i\,\e
++\int_{\partial\Omega_i}|f_i|^2\,\partial_{\nu_i}u_i\,\e\dd\sigma .
+\end{align*}
+Since $\Div(f\nabla u\,\e)=\Div(f\nabla u)\e+2\tau f\,\nabla u\cdot\nabla\rho\,\e$ and $f=0$ on $\partial\Omega$,
+summing over $i=1,2$ gives
+\begin{equation}\label{eq:I1I2}
+2\int_\Omega\Div(f\nabla u)\,f\,\e=-2\tau\int_\Omega|f|^2\,\nabla u\cdot\nabla\rho\,\e+\int_\Omega|f|^2\Delta u\,\e+I_2,
+\end{equation}
+\[
+I_2:=\int_\Gamma\Big(|f_1|^2\partial_{\nu_1}u_1+|f_2|^2\partial_{\nu_2}u_2\Big)\e\dd\sigma .
+\]
+
+
+
+\paragraph{Step 2: the interface term.}
+By \eqref{eq:transf}, $f_1\partial_{\nu_1}u_1=-f_2\partial_{\nu_2}u_2$ on $\Gamma$. Hence
+\[
+I_2=-\int_\Gamma f_1f_2\,\partial_{\nu_2}u_2\,\e\dd\sigma-\int_\Gamma f_1f_2\,\partial_{\nu_1}u_1\,\e\dd\sigma=:I_{2,1}+I_{2,2}.
+\]
+These traces cannot be estimated directly. The idea is to turn each into an integral over a subdomain, using extensions
+$\hat f_1$ of $f_1$ into $\Omega_2$ and $\hat f_2$ of $f_2$ into $\Omega_1$ that agree with the right traces on $\Gamma$
+and keep a sign.
+
+\paragraph{Step 3: extension of $f_1$ into $\Omega_2$.}
+For $x\ne x_0$ write $r=|x-x_0|$, $\omega(x)=(x-x_0)/r\in S^{n-1}$, and $R(\omega)=|y(\omega)-x_0|$, so that $\Gamma=\{r=R(\omega)\}$.
+Define $\hat K:=K\circ y:S^{n-1}\to\R$; this is well defined and $C^1$ since $\Omega_1$ is strongly star-shaped with transversal rays. Set
+\[
+T_1(x):=\hat K(\omega(x)),\qquad \hat f_1:=T_1 f_2\quad\text{in }\Omega_2 .
+\]
+Then $\hat f_1=Kf_2=f_1$ on $\Gamma$, and:
+(i) $|\hat f_1|\le M|f_2|$; (ii) $\hat f_1 f_2=T_1f_2^2\ge0$; (iii) $\|\nabla T_1\|_{L^\infty(\Omega_2)}<\infty$.
+For (iii): since $\nabla\omega=r^{-1}(I-\omega\otimes\omega)$, we get $\nabla T_1=r^{-1}\nabla_{S}\hat K(\omega)$, where $\nabla_S$ is the gradient on $S^{n-1}$.
+So $\|\nabla T_1\|_{L^\infty(\Omega_2)}\le\|\nabla_S\hat K\|_\infty/d(x_0,\Gamma)$.
+(In 2-d, $\nabla_S\hat K=K'(\theta)\hat\theta$; this is the form used in the original.)
+
+\paragraph{Step 4: extension of $f_2$ into $\Omega_1$.}
+Let $\chi\in C^\infty([0,\infty);[0,1])$ with $\chi(t)=0$ for $t\le\frac14$ and $\chi(t)=1$ for $t\ge\frac34$. Set
+\[
+T_2(x):=\frac{1}{T_1(x)}\,\chi\!\left(\frac{r}{R(\omega(x))}\right),\qquad \hat f_2:=T_2f_1\quad\text{in }\Omega_1 .
+\]
+On $\Gamma$ the argument of $\chi$ equals $1$, so $\hat f_2=f_1/K=f_2$. Also $\hat f_2$ vanishes for $r\le R/4$ (near $x_0$), and:
+(i) $|\hat f_2|\le M|f_1|$; (ii) $f_1\hat f_2=T_2f_1^2\ge0$; (iii) $\|\nabla T_2\|_{L^\infty(\Omega_1)}<\infty$.
+For (iii), using $\nabla\big(r/R(\omega)\big)=\omega/R-\nabla_SR/R^2$,
+\[
+\nabla T_2=-\frac{\nabla_S\hat K(\omega)}{r\,\hat K(\omega)^2}\,\chi\Big(\frac rR\Big)+\frac{1}{\hat K(\omega)}\,\chi'\Big(\frac rR\Big)\Big(\frac{\omega}{R}-\frac{\nabla_SR}{R^2}\Big).
+\]
+Since $r\ge R/4\ge d(x_0,\Gamma)/4$ on the support of $\chi$,
+\[
+\|\nabla T_2\|_\infty\le \frac{4M^2\|\nabla_S\hat K\|_\infty}{d(x_0,\Gamma)}+\frac{M\|\chi'\|_\infty}{d(x_0,\Gamma)}
++\frac{M\|\chi'\|_\infty\,\|\nabla_SR\|_\infty}{d(x_0,\Gamma)^2}.
+\]
+
+
+
+\paragraph{Step 5: estimating $I_{2,1}$ and $I_{2,2}$.}
+Since $f_2=0$ on $\partial\Omega$ and $\hat f_1=f_1$ on $\Gamma$,
+\[
+I_{2,1}=-\int_{\partial\Omega_2}\hat f_1f_2\,\partial_{\nu_2}u_2\,\e\dd\sigma=-\int_{\Omega_2}\Div\big(\hat f_1f_2\nabla u_2\,\e\big)\dd x
+\]
+\[
+=-\int_{\Omega_2}\Big(f_2\nabla\hat f_1\cdot\nabla u_2+\hat f_1\nabla f_2\cdot\nabla u_2+\hat f_1f_2\Delta u_2
++2\tau\hat f_1f_2\nabla\rho\cdot\nabla u_2\Big)\e .
+\]
+Write $f_2\nabla\hat f_1\cdot\nabla u_2=T_1f_2\nabla f_2\cdot\nabla u_2+f_2^2\nabla T_1\cdot\nabla u_2$, and use
+$\nabla f_2\cdot\nabla u_2=\Div(f_2\nabla u_2)-f_2\Delta u_2$. Every term except the last is then either $|f_2|^2$ or $f_2\Div(f_2\nabla u_2)$ times a bounded function, with bounds depending on $M$, $\|\nabla T_1\|_\infty$, $\|\nabla u_2\|_\infty$ and $\|\Delta u_2\|_\infty$. Thus
+\[
+I_{2,1}=J_1-2\tau\int_{\Omega_2}T_1\,|f_2|^2\,\nabla\rho\cdot\nabla u_2\,\e,\qquad
+|J_1|\le C\int_{\Omega_2}\big(|f_2|^2+|f_2|\,|\Div(f_2\nabla u_2)|\big)\e .
+\]
+In the same way, since $\hat f_2$ vanishes near $x_0$ and $\partial\Omega_1=\Gamma$,
+\[
+I_{2,2}=J_2-2\tau\int_{\Omega_1}T_2\,|f_1|^2\,\nabla\rho\cdot\nabla u_1\,\e,\qquad
+|J_2|\le C\int_{\Omega_1}\big(|f_1|^2+|f_1|\,|\Div(f_1\nabla u_1)|\big)\e .
+\]
+
+
+
+\paragraph{Step 6: conclusion.}
+Let $T:=T_2$ in $\Omega_1$ and $T:=T_1$ in $\Omega_2$, so $T\ge0$. Inserting Step~5 into \eqref{eq:I1I2},
+\begin{equation}\label{eq:keyterm}
+2\tau\int_\Omega(1+T)\,|f|^2\,\nabla u\cdot\nabla\rho\,\e
+=-2\int_\Omega\Div(f\nabla u)\,f\,\e+\int_\Omega|f|^2\Delta u\,\e+J_1+J_2 .
+\end{equation}
+By \eqref{eq:sign} and $T\ge0$, the left-hand side is at least $2\tau c_0\int_\Omega|f|^2\e$. The right-hand side is at most
+$C\int_\Omega\big(|f|^2+|f|\,|\Div(f\nabla u)|\big)\e$, and by Cauchy--Schwarz
+\[
+C\int_\Omega|f|\,|\Div(f\nabla u)|\e\le \frac{\tau c_0}{2}\int_\Omega|f|^2\e+\frac{C^2}{2\tau c_0}\int_\Omega|\Div(f\nabla u)|^2\e .
+\]
+For $\tau$ large, the $|f|^2$ terms are absorbed into the left-hand side, leaving
+\[\tau c_0\int_\Omega|f|^2\e\le C\tau^{-1}\int_\Omega|\Div(f\nabla u)|^2\e,\]
+which is \eqref{eq:first}.
+(The 2016 notes bounded $f\Div(f\nabla u)$ by $|f|^2+|\Div(f\nabla u)|^2$ and obtained only the power $\tau$; the sharper power $\tau^2$ is a 2026 improvement, and it is the power required in Section~\ref{sec:BKsketch}.)
+\hfill$\square$
+
+\begin{proposition}[Localized version (2026)]\label{prop:local}
+Under the hypotheses of Proposition~\ref{prop:first}, but with \eqref{eq:sign} assumed only on $\Omega\setminus B$, where $B=B_\varepsilon(x_1)$, there are $\tau_0,C>0$ such that for $\tau\ge\tau_0$
+\[
+\tau^2\int_{\Omega\setminus B}|f|^2\e\ \le\ C\int_\Omega|\Div(f\nabla u)|^2\e+C\tau^2\int_B|f|^2\e .
+\]
+\end{proposition}
+\begin{proof}
+In \eqref{eq:keyterm} the left-hand side is now bounded below by $2\tau c_0\int_{\Omega\setminus B}|f|^2\e-C\tau\int_B|f|^2\e$, with $C=2(1+M)\|\nabla u\cdot\nabla\rho\|_{L^\infty(B)}$.
+The right-hand side is at most $C\int_\Omega(|f|^2+|f|\,|\Div(f\nabla u)|)\e$; apply Cauchy--Schwarz as in Step~6. Split $\int_\Omega|f|^2\e$ into $\Omega\setminus B$, which is absorbed for $\tau$ large, and $B$, which stays on the right. Multiplying by $\tau$ gives the claim.
+\end{proof}
+
+\begin{remark}
+Proposition~\ref{prop:local} is the form needed with the weight $\mu^{x_1}$, which is cut off in $B_\varepsilon(x_1)$, so that \eqref{eq:sign} cannot hold there.
+The term on $B$ is then controlled with a second weight $\mu^{x_2}$, by the two-point covering argument of \cite[\S3]{BIMO2025}.
+\end{remark}
+
+\begin{remark}[Relation to the literature]
+For smooth coefficients, Proposition~\ref{prop:first} (with $\tau$ in place of $\tau^2$) is \cite[Prop.~2.2]{ImanuvilovYamamoto2003}:
+\[s\int v^2e^{2s\varphi(0)}\le C\int|Pv|^2e^{2s\varphi(0)}\]
+for $Pv=A\cdot\nabla v+A_0v$, $v\in H^1_0(\Omega)$, $|A\cdot(x-x_0)|\ge\mu_0>0$. It is proved there via \cite[Thm.~8.4.3]{Hormander1963}.
+For piecewise smooth coefficients, \cite[Lemma~2.4]{Riahi2015} proves the same estimate for $v_j\in H^1_0(\Omega_j)$, $j=1,2$, i.e.\ for $f$ \emph{vanishing on} $\Gamma$; that case has no interface terms.
+Proposition~\ref{prop:first} removes this restriction: $f$ may be non-zero on $\Gamma$, at the price of the relations $f_1=Kf_2$ and the flux condition, which hold automatically in the application (Lemmas~\ref{lem:ratio}--\ref{lem:nondeg}).
+We are not aware of a version with transmission conditions; \cite{BMO2007,BIMO2025,Mercado2024,Mercado2025} treat only the potential.
+In the Bukhgeim--Klibanov argument, Proposition~\ref{prop:first} is to be combined with the kinetic-energy term of \cite[Cor.~2.5]{BIMO2025}: if $v(0)=0$, then $s^{1/2}\int_\Omega e^{2s\varphi(0)}|\partial_tv(0)|^2$ can be added to the left-hand side of their Carleman estimate.
+\end{remark}
+
+\begin{remark}[Comparison with the parabolic case]
+\cite{BGL2007} contains no analogue of Proposition~\ref{prop:first}: the unknown is piecewise constant, so no first-order estimate for $f$ is needed. The jump of $f$ enters only through the flux defect $g$ on the interface \cite[(TC2)]{BGL2007}, treated as a source in their Carleman estimate.
+In our setting this defect is absent: under the hypotheses of Proposition~\ref{prop:first} (in particular $f_1\partial_{\nu_1}u_1+f_2\partial_{\nu_2}u_2=0$ on $\Gamma$, Lemma~\ref{lem:ratio}), the interface term of $\Div(f\nabla u)$ vanishes. This is why the admissible class $\mathcal A_K$ with known jump ratio is natural.
+\end{remark}
+
+\begin{remark}[Towards (IP-a)]\label{rem:remains}
+To prove stability for (IP-a), Proposition~\ref{prop:local} must be combined with \cite[Thm.~1.5]{BIMO2025}. Three further ingredients are needed: an admissible initial datum, the regularity of Remark~\ref{rem:reg}, and an $H^1$ version of Proposition~\ref{prop:first}.
+The last is needed because, in divergence form, the source $\Div(f\nabla\partial_tu_b)$ of the time-differentiated equation contains $\nabla f$.
+Section~\ref{sec:BKsketch} shows how these fit together, and Section~\ref{sec:targets} states them precisely.
+\end{remark}
+
+%===========================================================================
+\section{A two-parameter pointwise Carleman estimate for the Laplacian}\label{sec:lap}
+\src{N16 \S3 ``Carleman de dos parámetros para el Laplaciano''; T13 car2par.tex}
+
+Let $\phi\in C^3(\overline\Omega)$ and define
+\[
+\psi=e^{\lambda\phi},\qquad \tilde C=e^{s\psi},\qquad u=v\,\tilde C^{-1}.
+\]
+Let $\mu_1(x)$ denote the smallest eigenvalue of the Hessian $H\phi(x)$.
+
+\begin{lemma}[Two-parameter Carleman estimate for the Laplacian]\label{lem:lap}
+Assume $\phi$ is strictly convex with $\mu_1\ge\mu_*>0$ and $|\nabla\phi|\ge c>0$ in $\overline\Omega$, and let $\lambda\ge1$.
+Then there exist $s_0>0$ and $C>0$ such that for $s\ge s_0$ and $u\in C^2$, with $v=\tilde Cu$,
+\[
+(\Delta u)^2\tilde C^2\ \ge\ \frac{\mu_*}{3}\Big(s\lambda\psi\,|\nabla v|^2+s^3\lambda^3\psi^3|\nabla\phi|^2v^2\Big)+\nabla\!\cdot W,
+\qquad |W|\le C\,s\lambda\psi|\nabla v|^2+C\,s^3\lambda^3\psi^3v^2 .
+\]
+\end{lemma}
+
+
+
+\begin{proof}
+\textbf{Conjugation.} We have $u_i=(v_i-s\lambda\psi\phi_iv)\tilde C^{-1}$ and
+$u_{ii}=\big(v_{ii}-2s\lambda\psi\phi_iv_i-s\lambda^2\psi\phi_i^2v-s\lambda\psi\phi_{ii}v+s^2\lambda^2\psi^2\phi_i^2v\big)\tilde C^{-1}$. Hence
+\[
+\Delta u\,\tilde C=\underbrace{\Delta v}_{z_1}\ \underbrace{-\,2s\lambda\psi\,\nabla\phi\cdot\nabla v}_{z_2}\
++\underbrace{\Big(-s\lambda^2\psi|\nabla\phi|^2+s^2\lambda^2\psi^2|\nabla\phi|^2\big(1+\Ot\big)\Big)v}_{z_3},
+\]
+where $O(\frac1{s\psi})$ is bounded by $K/(s\psi)$, and the same holds for its derivatives. It absorbs $-s\lambda\psi\Delta\phi\,v$, using $|\nabla\phi|\ge c$ and $\lambda\ge1$. Then
+\[
+(\Delta u)^2\tilde C^2\ \ge\ (z_1+z_3)^2+2z_2(z_1+z_3).
+\]
+
+
+
+\textbf{Step 1: the term $2z_1z_2$.} Integrating by parts in $x_j$ and then in $x_i$,
+\begin{align*}
+2z_1z_2&=\sum_{i,j}-4s\lambda\psi\,\phi_iv_iv_{jj}\\
+&=\sum_{i,j}\Big[(-4s\lambda\psi\phi_iv_iv_j)_j+(2s\lambda\psi\phi_iv_j^2)_i+4s\lambda^2\psi\phi_i\phi_jv_iv_j-2s\lambda^2\psi\phi_i^2v_j^2\\
+&\qquad+4s\lambda\psi\phi_{ij}v_iv_j-2s\lambda\psi\phi_{ii}v_j^2\Big]\\
+&=4s\lambda^2\psi(\nabla\phi\cdot\nabla v)^2-2s\lambda^2\psi|\nabla\phi|^2|\nabla v|^2+4s\lambda\psi\,\nabla v^TH\phi\,\nabla v\\
+&\quad-2s\lambda\psi\Delta\phi|\nabla v|^2+\nabla\!\cdot W_1\\
+&\ge 4s\lambda^2\psi(\nabla\phi\cdot\nabla v)^2-2s\lambda^2\psi|\nabla\phi|^2|\nabla v|^2\\
+&\quad-2s\lambda\psi(\Delta\phi-2\mu_1)|\nabla v|^2+\nabla\!\cdot W_1,
+\end{align*}
+with $W_1=\big(-4s\lambda\psi(\nabla\phi\cdot\nabla v)v_i+2s\lambda\psi\phi_i|\nabla v|^2\big)_i$.
+
+
+
+\textbf{Step 2: the term $2z_2z_3$.}
+\begin{align*}
+2z_2z_3&=\sum_i\Big[4s^2\lambda^3\psi^2|\nabla\phi|^2\phi_iv_iv-4s^3\lambda^3\psi^3|\nabla\phi|^2\phi_i\big(1+\Ot\big)v_iv\Big]\\
+&=6s^3\lambda^4\psi^3|\nabla\phi|^4\big(1+\Ot\big)v^2+2s^3\lambda^3\psi^3\big(\Delta\phi|\nabla\phi|^2+2\nabla\phi^TH\phi\nabla\phi\big)\big(1+\Ot\big)v^2\\
+&\quad-4s^2\lambda^4\psi^2|\nabla\phi|^4v^2-2s^2\lambda^3\psi^2\big(\Delta\phi|\nabla\phi|^2+2\nabla\phi^TH\phi\nabla\phi\big)v^2+\nabla\!\cdot W_2\\
+&\ge 6(1-\delta)s^3\lambda^4\psi^3|\nabla\phi|^4v^2+2(1-\delta)s^3\lambda^3\psi^3\big(\Delta\phi|\nabla\phi|^2+2\nabla\phi^TH\phi\nabla\phi\big)v^2+\nabla\!\cdot W_2,
+\end{align*}
+for $s$ large depending on $\delta$; the $s^2$ terms are absorbed into the factor $(1-\delta)$ since they are smaller by a factor $1/(s\psi)$ (here $|\nabla\phi|\ge c$ is used). Here
+$W_2=\big(2s^2\lambda^3\psi^2|\nabla\phi|^2v^2\phi_i-2s^3\lambda^3\psi^3|\nabla\phi|^2(1+\Ot)v^2\phi_i\big)_i$.
+
+
+
+\textbf{Step 3: the term $(z_1+z_3)^2$.} Let $B:=\alpha s\lambda\psi v+s\lambda^2\psi|\nabla\phi|^2v$, with $\alpha=\alpha(x)$ to be chosen,
+and $A:=z_1+z_3+B$. Since $(A-B)^2\ge-2AB$,
+\[
+(z_1+z_3)^2\ \ge\ -2\big(z_1+z_3+B\big)B .
+\]
+Here $z_3+B=s^2\lambda^2\psi^2|\nabla\phi|^2(1+\Ot)v+\alpha s\lambda\psi v$. The four resulting terms are:
+\begin{itemize}
+\item[(a)] $-2\alpha s\lambda\psi v\Delta v\ \ge\ -\alpha s\lambda^3\psi|\nabla\phi|^2v^2-\alpha s\lambda^2\psi\Delta\phi\,v^2+2\alpha s\lambda\psi|\nabla v|^2+\nabla\!\cdot W_{3,1}$,\\
+with $W_{3,1}=\big(-2\alpha s\lambda\psi vv_j+\alpha s\lambda^2\psi v^2\phi_j\big)_j$.
+\item[(b)] $-2s\lambda^2\psi|\nabla\phi|^2v\Delta v=\sum_j\Big[(-2s\lambda^2\psi|\nabla\phi|^2vv_j)_j+2s\lambda^3\psi|\nabla\phi|^2\phi_jvv_j
++4s\lambda^2\psi\sum_i\phi_i\phi_{ij}vv_j+2s\lambda^2\psi|\nabla\phi|^2v_j^2\Big]$
+\[
+\begin{aligned}
+&\ge 2s\lambda^2\psi|\nabla\phi|^2|\nabla v|^2-s\lambda^2\psi(\nabla\phi\cdot\nabla v)^2-s\lambda^4\psi|\nabla\phi|^4v^2\\
+&\quad-2\varepsilon s\lambda\psi|\nabla v|^2-\tfrac{2}{\varepsilon}\|H\phi\|_\infty^2\,s\lambda^3\psi|\nabla\phi|^2v^2+\nabla\!\cdot W_{3,2},
+\end{aligned}
+\]
+with $W_{3,2}=\big(-2s\lambda^2\psi|\nabla\phi|^2vv_j\big)_j$.
+\item[(c)] (the term $-2\alpha^2s^2\lambda^2\psi^2v^2$ is lower order and absorbed for $s$ large) $-2\alpha s\lambda\psi v\,(z_3+B)=-2\alpha s^3\lambda^3\psi^3|\nabla\phi|^2(1+\Ot)v^2-2\alpha^2s^2\lambda^2\psi^2v^2$
+\[\ge -2(1+\delta)\alpha s^3\lambda^3\psi^3|\nabla\phi|^2v^2 .\]
+\item[(d)] $-2s\lambda^2\psi|\nabla\phi|^2v\,(z_3+B)\ \ge\ -2(1+\delta)s^3\lambda^4\psi^3|\nabla\phi|^4v^2$.
+\end{itemize}
+
+
+
+\textbf{Step 4: summing up.} The terms $\pm2s\lambda^2\psi|\nabla\phi|^2|\nabla v|^2$ from Steps 1 and 3(b) cancel,
+and $4-1=3$ copies of $s\lambda^2\psi(\nabla\phi\cdot\nabla v)^2\ge0$ remain. Using $\nabla\phi^TH\phi\nabla\phi\ge\mu_1|\nabla\phi|^2$ and
+absorbing every term of order $s$ in $v^2$ into the $s^3$ terms for $s$ large,
+\begin{align*}
+(\Delta u)^2\tilde C^2&\ge 3s\lambda^2\psi(\nabla\phi\cdot\nabla v)^2+s\lambda\psi\big[-2(\Delta\phi-2\mu_1)+2\alpha-2\varepsilon\big]|\nabla v|^2\\
+&\quad+s^3\lambda^4\psi^3|\nabla\phi|^4\big[6(1-\delta)-2(1+\delta)\big]v^2\\
+&\quad+s^3\lambda^3\psi^3|\nabla\phi|^2\big[2(\Delta\phi+2\mu_1)(1-\delta)-2\alpha(1+\delta)-\delta_2\big]v^2+\nabla\!\cdot W,
+\end{align*}
+with $W=W_1+W_2+W_{3,1}+W_{3,2}$. For $\delta<\frac12$ the first two lines are nonnegative apart from the $|\nabla v|^2$ bracket.
+
+\textbf{Step 5: choice of constants.} Take $2\varepsilon<\delta_2$ and
+\[
+\alpha=\frac{2-\delta}{2+\delta}\,\Delta\phi-\frac{2\delta}{2+\delta}\,\mu_1 .
+\]
+A direct computation shows that the $|\nabla v|^2$ bracket equals $2K(\delta)-2\varepsilon$ and the $v^2$ bracket equals $2K(\delta)-\delta_2$, where
+\[
+K(\delta):=\frac{4\mu_1-2\delta\Delta\phi}{2+\delta}.
+\]
+Both are therefore at least $2K(\delta)-\delta_2$.
+Choose $\delta=\min\mu_1/\max\Delta\phi$, which is at most $1/n\le\frac12$ since $\mu_1\le\Delta\phi/n$. Then $\delta\Delta\phi\le\mu_1$, so
+$K(\delta)\ge\frac{2\mu_1}{2+\delta}\ge\frac{2\mu_1}{3}$. With $\delta_2<\mu_*/3$,
+\[
+(\Delta u)^2\tilde C^2\ge\frac{\mu_*}{3}\big(s\lambda\psi|\nabla v|^2+s^3\lambda^3\psi^3|\nabla\phi|^2v^2\big)+\nabla\!\cdot W .
+\]
+Each component of $W$ is bounded by $C s\lambda\psi|\nabla v|^2+Cs^3\lambda^3\psi^3v^2$, with $C$ depending on $\phi$, $s_0$ and $\lambda$.
+\end{proof}
+
+\begin{corollary}[The estimate in terms of $u$ (2026)]\label{cor:lapu}
+Under the hypotheses of Lemma~\ref{lem:lap},
+\[
+(\Delta u)^2\tilde C^2\ \ge\ \frac{\mu_*}{12}\Big(s\lambda\psi|\nabla u|^2+s^3\lambda^3\psi^3|\nabla\phi|^2u^2\Big)\tilde C^2+\nabla\!\cdot W .
+\]
+\end{corollary}
+\begin{proof}
+Since $\nabla u\,\tilde C=\nabla v-s\lambda\psi\nabla\phi\,v$, we have $|\nabla u|^2\tilde C^2\le2|\nabla v|^2+2s^2\lambda^2\psi^2|\nabla\phi|^2v^2$, so
+$s\lambda\psi|\nabla u|^2\tilde C^2\le2X$, where $X:=s\lambda\psi|\nabla v|^2+s^3\lambda^3\psi^3|\nabla\phi|^2v^2$. Also $s^3\lambda^3\psi^3|\nabla\phi|^2u^2\tilde C^2\le X$.
+Hence $\frac{\mu_*}3X=\frac{\mu_*}6X+\frac{\mu_*}6X\ge\frac{\mu_*}{12}s\lambda\psi|\nabla u|^2\tilde C^2+\frac{\mu_*}6s^3\lambda^3\psi^3|\nabla\phi|^2u^2\tilde C^2$.
+\end{proof}
+
+\begin{remark}[Relation to the literature]
+Pointwise two-parameter Carleman estimates with weights $e^{se^{\lambda\phi}}$ are classical \cite{FursikovImanuvilov1996}. There one assumes $|\nabla\phi|\ne0$ and takes $\lambda$ large; in Lemma~\ref{lem:lap}, strict convexity of $\phi$ replaces large $\lambda$, which is never used.
+For elliptic operators with coefficients jumping across an interface, without a sign condition on the jump, see \cite{LRR2010}.
+For the transmission wave problem, the interface terms $W\cdot\nu$ on $\Gamma$ (not treated here) are handled in \cite[Prop.~3]{BMO2007} and \cite[Prop.~2.3]{BIMO2025}.
+In the main-coefficient problem a pointwise Carleman estimate for the Laplacian with weight $e^{\lambda|x-x_0|^2}$, including second derivatives, is used in \cite[Lemmas~3.1--3.2]{KlibanovYamamoto2006}. It would be needed again if the argument of \cite{KlibanovYamamoto2006} (rather than \cite[\S5.6]{BellassouedYamamoto2017}) were followed.
+\end{remark}
+
+
+
+%===========================================================================
+\section[Towards a two-parameter Carleman estimate for $a\partial_t^2-\Delta$]{Towards a two-parameter pointwise Carleman estimate\\ for $a(x)\partial_t^2-\Delta$}\label{sec:wave}
+\src{T13 car2par.tex ``primer intento''; MS (handwritten pages)}
+
+\begin{remark}[Relation to the literature]\label{rem:wavelit}
+The results this section aims at are known.
+\begin{itemize}[nosep,leftmargin=1.2em]
+\item The weight of the first attempt is that of \cite{BMO2007}: there (arXiv v1 numbering) $\varphi_j=\eta(x)\,a_k|x-x_0|^2/\rho(x)^2-\beta t^2+M_j$, $\{j,k\}=\{1,2\}$, with $\rho(x)$ the distance from $x_0$ to $\Gamma$ along the ray through $x$.
+The draft's $\rho$ is their $\rho^2$, $|x-x_0|/\rho$ is the Minkowski functional of $\Omega_1$, and the index swap $a_k$ produces the transmission conditions.
+\item Smooth coefficients, one parameter: \cite[Thm.~2.2.4]{KlibanovTimonov2004}, for $L=a\partial_t^2-\Delta$ with $1\le a\le a_1$ and $\frac12+(x-x_0)\cdot\nabla a\ge0$. Its proof treats $2z_1z_2$ (Step~1) and $2z_1z_3$ (Step~2); \S\S\ref{sec:z1z2}--\ref{sec:z1z3est} below are two-parameter versions of these steps.
+\item Transmission, constant $a_i$, two parameters, $n=2$: \cite[Thm.~2]{BMO2007} ($\Omega_1$ strictly convex, $a_1>a_2$), with weight properties \cite[Prop.~1]{BMO2007} and interface term \cite[Prop.~3]{BMO2007}; in $\R^n$ for Schr\"odinger, \cite{BaudouinMercado2008}.
+\item Variable $a_i$ up to $\Gamma$, one parameter, $n\ge2$: \cite[Thm.~1.5]{BIMO2025}, with weight properties \cite[Prop.~1.3, Prop.~2.1]{BIMO2025} and interface integrals \cite[Prop.~2.3]{BIMO2025}.
+\end{itemize}
+Note also that $a\partial_t^2-\Delta$ and $\partial_t^2-\Div(a^{-1}\nabla\cdot)$ coincide in each subdomain only when $a$ is piecewise constant; for variable $a$ they differ by a first-order term.
+\end{remark}
+
+\subsection{Setting and first attempt}
+The model is the template of Klibanov--Timonov \cite[Thm.~2.2.4]{KlibanovTimonov2004}: a pointwise Carleman estimate for
+$Lu=a(x)u_{tt}-\Delta u$ under
+\[
+1\le a(x)\le a_1,\qquad \tfrac12+(x-x_0)\cdot\nabla a(x)\ge0\quad\text{in }\Omega .
+\]
+The aim is a \emph{two-parameter} version, with weights adapted to the transmission problem. The planned statement was:
+\emph{there exist $\lambda_0>1$ and $C>0$ such that, pointwise,}
+\[
+(Lu)^2C^2\ \ge\ C\lambda s\big(|\nabla u|^2+u_t^2+\lambda^2s^2u^2\big)C^2+\nabla\!\cdot U+\partial_tV .
+\]
+The proposed weight, defined subdomain by subdomain, is
+\[
+\varphi_j(x,t)=\frac{\eta(x)\,a_k(x)}{\rho(x)}\,|x-x_0|^2-\beta t^2+M_j,\qquad \psi=e^{\lambda\varphi},\qquad C(x,t)=e^{s\psi},
+\]
+with the parameters chosen so that $\varphi$ is continuous and satisfies the transmission conditions.
+
+\ednote{This section is incomplete and superseded by the results in Remark~\ref{rem:wavelit}; it is kept as a record and will not be completed.}
+
+\subsection{Conjugation}
+Let $\varphi=\varphi(x,t)$, $\psi=e^{\lambda\varphi}$, $C=e^{s\psi}$ and $u=vC^{-1}$. Then
+\begin{align*}
+u_t&=(v_t-\lambda s\psi\varphi_tv)C^{-1},\\
+u_{tt}&=\big(v_{tt}-2\lambda s\psi\varphi_tv_t-\lambda^2s\psi\varphi_t^2v-\lambda s\psi\varphi_{tt}v+(\lambda s\psi\varphi_t)^2v\big)C^{-1},\\
+u_i&=(v_i-\lambda s\psi\varphi_iv)C^{-1},\\
+u_{ii}&=\big(v_{ii}-2\lambda s\psi\varphi_iv_i-\lambda^2s\psi\varphi_i^2v-\lambda s\psi\varphi_{ii}v+(\lambda s\psi\varphi_i)^2v\big)C^{-1}.
+\end{align*}
+For $\varphi=\mu(x)-\beta t^2$: $\varphi_t=-2\beta t$, $\varphi_{tt}=-2\beta$, and $u_t=(v_t+2\beta\lambda st\psi v)C^{-1}$. Hence
+$(Lu)\,C=z_1+z_2+z_3$, with
+\begin{align*}
+z_1&=a v_{tt}-\Delta v-s^2\lambda^2\psi^2\big(|\nabla\varphi|^2-a\varphi_t^2+\Ot\big)v,\\
+z_2&=-2as\lambda\psi\,\varphi_t\,v_t,\\
+z_3&=\sum_{i=1}^n2s\lambda\psi\,\varphi_i\,v_{x_i},
+\end{align*}
+and $(Lu)^2C^2\ge 2z_1z_2+2z_1z_3$.
+
+
+
+\subsection{The term $z_1z_2$ (incomplete)}\label{sec:z1z2}
+\src{MS sheet A}
+Write $z_1z_2=I_1+I_2+I_3$, coming from the three parts of $z_1$. The first part is
+\[
+I_1=a v_{tt}\cdot(-2as\lambda\psi\varphi_tv_t)=-a^2s\lambda\psi\varphi_t\,\partial_t(v_t^2)
+=\big(-a^2s\lambda\psi\varphi_tv_t^2\big)_t+a^2s\lambda\psi\big(\lambda\varphi_t^2+\varphi_{tt}\big)v_t^2 .
+\]
+\ednote{Incomplete: $I_2$ and $I_3$ of $z_1z_2$ were not computed.}
+
+\subsection{The term $z_1z_3$}
+\src{MS sheets 1--2}
+Write $z_1z_3=I_1+I_2+I_3$.
+
+\paragraph{$I_1$ (time-derivative part).}
+\begin{align*}
+I_1&=\sum_i2s\lambda\psi\,a\,\varphi_i\,v_{x_i}v_{tt}
+=\sum_i\big(2as\lambda\psi\varphi_iv_{x_i}v_t\big)_t-\sum_i\Big(2as\lambda^2\psi\varphi_t\varphi_iv_{x_i}v_t+as\lambda\psi\varphi_i\,\partial_{x_i}(v_t^2)\Big)\\
+&=\sum_i\big(2as\lambda\psi\varphi_iv_{x_i}v_t\big)_t-\sum_i\big(as\lambda\psi\varphi_iv_t^2\big)_{x_i}
+-\sum_i2as\lambda^2\psi\varphi_t\varphi_iv_{x_i}v_t\\
+&\quad+\sum_i\big(a_is\lambda\psi\varphi_i+as\lambda^2\psi\varphi_i^2+as\lambda\psi\varphi_{ii}\big)v_t^2,\qquad a_i:=\partial_{x_i}a .
+\end{align*}
+Here we used $\varphi_{it}=0$, which holds for $\varphi=\mu(x)-\beta t^2$.
+
+
+\paragraph{$I_2$ (Laplacian part).}
+\begin{align*}
+I_2&=-\Delta v\sum_i2s\lambda\psi\varphi_iv_{x_i}=-\sum_{i,j}2s\lambda\psi\varphi_iv_{x_i}v_{x_jx_j}\\
+&=\sum_{i,j}\Big[\big(-2s\lambda\psi\varphi_iv_{x_i}v_{x_j}\big)_{x_j}+\big(s\lambda\psi\varphi_iv_{x_j}^2\big)_{x_i}\Big]\\
+&\quad+\sum_{i,j}2s\lambda\psi\big(\lambda\varphi_i\varphi_j+\varphi_{ij}\big)v_{x_i}v_{x_j}-\sum_{i,j}s\lambda\psi\big(\lambda\varphi_i^2+\varphi_{ii}\big)v_{x_j}^2 .
+\end{align*}
+
+\paragraph{$I_3$ (zeroth-order part).} Using $vv_{x_i}=\frac12\partial_{x_i}(v^2)$,
+\begin{align*}
+I_3&=-\sum_i2s^3\lambda^3\psi^3\varphi_i\big(|\nabla\varphi|^2-a\varphi_t^2+\Ot\big)vv_{x_i}\\
+&=-\sum_i\Big[s^3\lambda^3\psi^3\varphi_i\big(|\nabla\varphi|^2-a\varphi_t^2+\Ot\big)v^2\Big]_{x_i}\\
+&\quad+\sum_is^3\lambda^3\psi^3\Big[\big(3\lambda\varphi_i^2+\varphi_{ii}\big)\big(|\nabla\varphi|^2-a\varphi_t^2+\Ot\big)
++\varphi_i\big(\partial_{x_i}|\nabla\varphi|^2-a_i\varphi_t^2+\Ot\big)\Big]v^2 .
+\end{align*}
+
+
+\paragraph{Summary.}
+\begin{align*}
+z_1z_3&=\sum_{i,j}2s\lambda\psi(\lambda\varphi_i\varphi_j+\varphi_{ij})v_{x_i}v_{x_j}
+-\sum_i2as\lambda^2\psi\varphi_t\varphi_iv_{x_i}v_t\\
+&\quad+\sum_i\big(a_is\lambda\psi\varphi_i+as\lambda^2\psi\varphi_i^2+as\lambda\psi\varphi_{ii}\big)v_t^2
+-\sum_{i,j}s\lambda\psi(\lambda\varphi_i^2+\varphi_{ii})v_{x_j}^2\\
+&\quad+\sum_is^3\lambda^3\psi^3\Big[(3\lambda\varphi_i^2+\varphi_{ii})\big(|\nabla\varphi|^2-a\varphi_t^2+\Ot\big)
++\varphi_i\big(\partial_i|\nabla\varphi|^2-a_i\varphi_t^2+\Ot\big)\Big]v^2\\
+&\quad+\nabla\!\cdot U+\partial_tV .
+\end{align*}
+
+\subsection{Estimates for the terms of $z_1z_3$}\label{sec:z1z3est}
+\src{MS sheet 3}
+Let $\delta_2>0$ be a lower bound for the Hessian of $\varphi$ in $x$, and assume $\Delta\varphi>\delta_2$.
+\begin{itemize}
+\item \emph{Gradient term.}
+\[\sum_{i,j}2s\lambda\psi(\lambda\varphi_i\varphi_j+\varphi_{ij})v_{x_i}v_{x_j}\ \ge\ -2s\lambda^2\psi|\nabla\varphi|^2|\nabla v|^2+2s\lambda\psi\,\delta_2|\nabla v|^2 .\]
+\item \emph{Cross term} (Young's inequality):
+\[-\sum_i2as\lambda^2\psi\varphi_t\varphi_iv_{x_i}v_t\ \ge\ -\frac{as\lambda^2\psi}{2}|\nabla\varphi|^2v_t^2-2as\lambda^2\psi\varphi_t^2|\nabla v|^2 .\]
+\item \emph{$v_t^2$ term.} Collecting the $v_t^2$ coefficient from the summary and from the cross term, and completing the square
+$\Big|\frac{\nabla a}{a\sqrt\lambda}+\frac{\sqrt\lambda\,\nabla\varphi}{2}\Big|^2\ge0$:
+\begin{align*}
+&\Big[\sum_i\big(a_is\lambda\psi\varphi_i+as\lambda^2\psi\varphi_i^2+as\lambda\psi\varphi_{ii}\big)-\frac{as\lambda^2\psi|\nabla\varphi|^2}{2}\Big]v_t^2\\
+&\qquad=s\lambda\psi\Big(\nabla a\cdot\nabla\varphi+\frac{a\lambda|\nabla\varphi|^2}{2}+a\Delta\varphi\Big)v_t^2\\
+&\qquad=as\lambda\psi\bigg(\Big|\frac{\nabla a}{a\sqrt\lambda}+\frac{\sqrt\lambda\nabla\varphi}{2}\Big|^2-\frac{|\nabla a|^2}{a^2\lambda}+\frac{\lambda|\nabla\varphi|^2}{4}+\Delta\varphi\bigg)v_t^2\\
+&\qquad\ge as\lambda\psi\Big(\frac{\lambda|\nabla\varphi|^2}{4}+\Delta\varphi-\frac{|\nabla a|^2}{a^2\lambda}\Big)v_t^2\\
+&\qquad\ge as\lambda\psi\Big(\frac{\lambda|\nabla\varphi|^2}{4}+\frac{\Delta\varphi}{2}\Big)v_t^2,
+\end{align*}
+where the last step uses $\Delta\varphi>\delta_2$ and $\lambda\ge 2\|\nabla a/a\|_\infty^2/\delta_2$.
+\end{itemize}
+
+\begin{remark}
+The lower bound for the gradient term is not sharp: the first sum equals $2s\lambda^2\psi(\nabla\varphi\cdot\nabla v)^2\ge0$.
+\end{remark}
+\ednote{Incomplete: the $|\nabla v|^2$ terms (where $\beta$ small must enter), the $v^2$ terms, $z_1z_2$ and the interface terms were not completed.}
+
+\subsection{Polar-coordinate computations for a ray-homogeneous weight}
+\src{MS sheet B}
+For weights adapted to a star-shaped interface it is natural to work in polar coordinates $(r,\theta)$ centred at $x_0$ ($n=2$).
+We consider $\phi$ with $\partial_r\phi=\varphi(\theta)$ and $\partial_\theta\phi=r\varphi'(\theta)$, i.e.\ $\phi=r\,\varphi(\theta)$.
+Then
+\[
+\nabla\phi=\partial_r\phi\begin{pmatrix}\cos\theta\\ \sin\theta\end{pmatrix}+\frac1r\partial_\theta\phi\begin{pmatrix}-\sin\theta\\ \cos\theta\end{pmatrix}
+=\varphi(\theta)\begin{pmatrix}\cos\theta\\ \sin\theta\end{pmatrix}+\varphi'(\theta)\begin{pmatrix}-\sin\theta\\ \cos\theta\end{pmatrix},
+\]
+and by the chain rule
+\[
+H_{(x,y)}\phi=J^TH_{(r,\theta)}\phi\,J+H_{(x,y)}r\;\partial_r\phi+H_{(x,y)}\theta\;\partial_\theta\phi,
+\]
+with
+\[
+J=\frac{\partial(r,\theta)}{\partial(x,y)}=\begin{pmatrix}\cos\theta&\sin\theta\\ -\frac{\sin\theta}{r}&\frac{\cos\theta}{r}\end{pmatrix},\qquad
+H_{(r,\theta)}\phi=\begin{pmatrix}0&\varphi'(\theta)\\ \varphi'(\theta)&r\varphi''(\theta)\end{pmatrix},
+\]
+\[
+H_{(x,y)}r=\frac1r I-\frac{1}{r^3}\begin{pmatrix}x^2&xy\\ xy&y^2\end{pmatrix}
+=\begin{pmatrix}\frac1r-\frac{x^2}{r^3}&-\frac{xy}{r^3}\\[2pt] -\frac{xy}{r^3}&\frac1r-\frac{y^2}{r^3}\end{pmatrix},\qquad
+H_{(x,y)}\theta=\frac{1}{r^2}\begin{pmatrix}\sin2\theta&-\cos2\theta\\ -\cos2\theta&-\sin2\theta\end{pmatrix}.
+\]
+
+
+\begin{remark}
+With $\varphi(\theta)=1/|y(\theta)-x_0|$, $\phi=r\varphi(\theta)$ is the Minkowski functional $p$ of $\Omega_1$: homogeneous of degree one along rays and equal to $1$ on $\Gamma$.
+The curvature formula $\kappa=(r^2+2r_\theta^2-rr_{\theta\theta})/(r^2+r_\theta^2)^{3/2}$ for a curve $r=r(\theta)$ is \cite[Lemma~1(b)]{BMO2007}.
+The strict convexity of $p^2$ for strictly convex $\Omega_1$, and the bound on $|\nabla p^2|$ away from the centre, are \cite[Prop.~1(e)--(f)]{BMO2007} and \cite[Prop.~1.3]{BIMO2025}.
+\end{remark}
+
+%===========================================================================
+\section{Towards Conjecture~\ref{conj:main}: tools from the literature and roadmap}\label{sec:roadmap}
+
+This section collects the precise results from the literature that the proof of Conjecture~\ref{conj:main} will use, shows where each enters the Bukhgeim--Klibanov argument, and identifies what remains to be proved.
+Throughout, citations of the form \cite[Thm.~1.5]{BIMO2025} refer to the published numbering of \cite{BIMO2025} (identical to arXiv:2409.06260v1). Citations of \cite{BMO2007} (Theorems~1--3, Propositions~1--3, Lemma~1) use the journal numbering, which coincides with arXiv:0804.1709v1. (\cite{BIMO2025} cites the convexity of the weight as ``[6, Lemma~7]''; in \cite{BMO2007} the corresponding statement is Proposition~1(e)--(f).)
+\cite{BellassouedYamamoto2017} is cited with the numbering of the Springer edition.
+
+\subsection{Status of the results}\label{sec:status}
+
+{\footnotesize
+\noindent\begin{tabularx}{\textwidth}{@{}p{3.6cm}p{1.7cm}p{1.6cm}X@{}}
+\toprule
+Result & Status & Effort left & Source in the literature / role \\
+\midrule
+Lemma~\ref{lem:equiv} (transmission form., App.~\ref{app:transmission}) & proved & --- & standard; \cite[\S1.2, (4)]{BIMO2025}, \cite[Thm.~4.1]{LLT1986} \\
+Thm.~\ref{thmA} = Prop.~\ref{prop:first} (first-order, $\tau^2$) & proved & --- & smooth: \cite[Prop.~2.2]{ImanuvilovYamamoto2003}, \cite[(5.93)]{BellassouedYamamoto2017}; $f=0$ on $\Gamma$: \cite[Lemma~2.4]{Riahi2015}; with $f\ne0$ on $\Gamma$: not found \\
+Thm.~\ref{thmB} = Prop.~\ref{prop:local} (localized) & proved & --- & designed for the two-weight argument of \cite[\S3]{BIMO2025} \\
+Thm.~\ref{thmC} = Lemmas~\ref{lem:ratio}--\ref{lem:nondeg} & proved & --- & use \cite[Prop.~2.1, (28),(30)]{BIMO2025} \\
+Thm.~\ref{thmD} = Lemma~\ref{lem:u0near} & proved & --- & P3 near $\Gamma$ \\
+Thm.~\ref{thmE} = Lemma~\ref{lem:lap}, Cor.~\ref{cor:lapu} & proved & --- & classical \cite{FursikovImanuvilov1996}; used in \cite[Lemma~3.2]{KlibanovYamamoto2006}; not needed for the route of Section~\ref{sec:BKsketch} \\
+P1: 2-param.\ wave estimate & partial & not needed & replaced by \cite[Thm.~1.5]{BIMO2025} (Theorem~\ref{thm:BIMOcarl}) \\
+P2a: potential energy at $t=0$ & open & moderate (probably easy; interface term has a good sign) & smooth: \cite[(5.89)--(5.91)]{BellassouedYamamoto2017}; adapt \cite[Cor.~2.5]{BIMO2025} \\
+P2b: $H^1$ first-order estimate & open & \textbf{involved} & smooth: \cite[Lemma~5.5]{BellassouedYamamoto2017}; $f=0$ near $\Gamma$: \cite[Lemma~3.1]{Riahi2015}; main difficulty \\
+P2c: observability or energy estimate & in literature / easy & low & \cite{Lions1988} for $a_1\ge a_2$ ($\Gamma_0$ data); with full lateral Cauchy data, an energy estimate as in \cite[Lemma~2.3]{KlibanovYamamoto2006} suffices \\
+P3: admissible $u_0$ & partial & moderate & near $\Gamma$: done (Lemma~\ref{lem:u0near}) \\
+P4: regularity & open & moderate, or assume & assumed in \cite[Thm.~1]{BMO2007}, \cite[Thm.~1.4]{BIMO2025} \\
+\bottomrule
+\end{tabularx}}
+
+\subsection{Results available in the literature}\label{sec:tools}
+
+The following results are used without change, or with the adaptations indicated. Statements are paraphrased; see the cited papers for the exact constants.
+
+\paragraph{Weight.} Let $\Omega_1$ be strictly convex with $C^3$ boundary, $x_1\in\Omega_1$, $p$ the Minkowski functional of $\Omega_1-x_1$, $\gamma>1$, and $\mu^{x_1}$ the weight of \cite[(9)--(10)]{BIMO2025}:
+$\mu^{x_1}=\eta\,p^2+M_1$ in $\Omega_1$ and $\gamma p^2+M_2$ in $\Omega_2$, with $M_2=M_1-\gamma+1$.
+
+\begin{theorem}[{\cite[Prop.~1.3, Prop.~2.1]{BIMO2025}}]\label{thm:BIMOweight}
+Away from $B_\varepsilon(x_1)$, $\mu^{x_1}$ is bounded below by a positive constant, strictly convex, and $|\nabla\mu^{x_1}|\ge c_1>0$.
+On $\Gamma$: $\mu^{x_1}$ is continuous and constant; $\gamma\,\partial_{\nu_1}\mu_1+\partial_{\nu_2}\mu_2=0$; and $\partial_{\nu_1}\mu_1\ge2/\mathrm{diam}(\Omega)$.
+\end{theorem}
+\noindent\emph{Role:} gives the weight $\rho=\mu^{x_1}$ in Propositions~\ref{prop:first}--\ref{prop:local}, and the non-degeneracy in Lemma~\ref{lem:nondeg}.
+
+\paragraph{Hyperbolic Carleman estimate.} Assumptions of \cite[\S1.2]{BIMO2025}:
+(A.1) $\alpha_0\le a\le\alpha^0$;
+(A.2) $a_i\in C^2(\overline{\Omega_i})$;
+(A.3) with $\lambda=a_1/a_2$ on $\Gamma$, $\max_\Gamma\lambda<\gamma<\min_\Gamma\lambda^2$ (for $\lambda$ constant, \cite[Rem.~1.1]{BIMO2025} takes $\gamma=\lambda$ and (A.3) reduces to $a_1>a_2$);
+(A.4) a multiplier condition on $\nabla a\cdot\nabla p^2$, \cite[(A.4)]{BIMO2025}.
+
+\begin{theorem}[{\cite[Thm.~1.5]{BIMO2025}}]\label{thm:BIMOcarl}
+Assume (A.1)--(A.4), $\|q\|_\infty\le m$, $\varphi=\mu^{x_1}(x)-\beta t^2$. There is $\beta_1>0$ such that for $\beta\in(0,\beta_1)$ there are $s_0,C$ with, for $s\ge s_0$ and all $v\in L^2(-T,T;H^1_0(\Omega))$ satisfying the transmission conditions, with $L_qv=\partial_t^2v-\Div(a\nabla v)+qv\in L^2$ and $\partial_\nu v\in L^2$:
+\[
+s\!\iint e^{2s\varphi}\big(|\partial_tv|^2+a|\nabla v|^2+s^2|v|^2\big)\le C\!\iint e^{2s\varphi}|L_qv|^2+Cs\!\iint_{(-T,T)\times\Gamma^+_{\mu^{x_1}}}\!e^{2s\varphi}|\partial_\nu v|^2+\mathcal R(v),
+\]
+where $\mathcal R(v)$ collects terms supported in $\{\varphi<0\}$, in $(-T,T)\times B_\varepsilon(x_1)$, at $t=\pm T$, and on $\Gamma\cap\{\varphi<0\}$ (see \cite[(16)]{BIMO2025}).
+\end{theorem}
+\noindent\emph{Role:} replaces P1 entirely. It is the hyperbolic estimate in the Bukhgeim--Klibanov argument, applied to the time-differentiated difference of two solutions.
+
+\begin{theorem}[{\cite[Cor.~2.5]{BIMO2025}, combined estimate \cite[(64)]{BIMO2025}}]\label{thm:BIMOkin}
+Under the assumptions of Theorem~\ref{thm:BIMOcarl}, if moreover $v(0)=0$, then $s^{1/2}\int_\Omega e^{2s\varphi(0)}|\partial_tv(0)|^2$ can be added to the left-hand side.
+\end{theorem}
+\noindent\emph{Role:} for the potential, $\partial_tv(0)=(q-p)u_0$ carries the unknown. For (IP-a) the unknown sits in $v(0)$ instead (Step~3 below), so a variant is needed: P2a.
+
+\paragraph{Two-weight argument and cut-off.} \cite[\S3.2--3.3, (69)--(93)]{BIMO2025} construct cut-offs $\theta^\varphi,\theta^\phi$ that remove the terms at $t=\pm T$ and in $\{\varphi<0\}$, $\{\phi<0\}$.
+They combine the weights $\varphi$ (centre $x_1$) and $\phi$ (centre $x_2$), choosing $\varepsilon$ as in \cite[(88)]{BIMO2025} so that each weight dominates the other on the other's ball ((89)--(92)).
+This yields the combined estimate \cite[(93)]{BIMO2025}, without terms on $B_\varepsilon(x_i)$. The construction depends only on the weights and the operator, not on the unknown.
+\noindent\emph{Role:} reused verbatim. It also disposes of the ball term in Proposition~\ref{prop:local}.
+
+\paragraph{Time decay of the weight.} Since $\varphi(t,x)-\varphi(0,x)=-\beta t^2$,
+\[
+\iint e^{2s\varphi}|F(x)|^2\dd x\dd t\le\frac{C}{\sqrt s}\int_\Omega e^{2s\varphi(0)}|F|^2\dd x,
+\]
+as used in \cite[\S3.3]{BIMO2025}. \emph{Role:} gains the factor $s^{-1/2}$ that allows absorption.
+
+\paragraph{Direct problem.} Well-posedness and the hidden regularity $\partial_\nu u\in L^2$ for $a_i\in W^{1,\infty}$: \cite[Thm.~4.1]{LLT1986} as quoted in \cite[\S1.2]{BIMO2025}.
+Regularity of $u$ beyond the energy space is assumed in \cite[Thm.~1]{BMO2007} and \cite[Thm.~1.4]{BIMO2025}.
+
+\subsection{How the tools combine: the argument for Conjecture~\ref{conj:main}}\label{sec:BKsketch}
+
+Let $a,b\in\mathcal A_K$ with the same data, $\partial_tu(0)=0$, $f=a-b$, $y=u_a-u_b$. Then
+\[
+\partial_t^2y-\Div(a\nabla y)=\Div(f\nabla u_b),\qquad y(0)=\partial_ty(0)=0 .
+\]
+\begin{enumerate}[label=\textbf{Step \arabic*.},leftmargin=3.6em]
+\item \emph{First differentiation (the potential-problem route).} $z=\partial_ty$ solves $\partial_t^2z-\Div(a\nabla z)=\Div(f\nabla\partial_tu_b)$ with $z(0)=0$ and $\partial_tz(0)=\Div(f\nabla u_0)=:g$.
+Theorems~\ref{thm:BIMOcarl}--\ref{thm:BIMOkin} with the two-weight argument give $s^{1/2}\int e^{2s\varphi(0)}|g|^2$ on the left. Theorem~\ref{thmB} then converts this into $s^{5/2}\int e^{2s\varphi(0)}|f|^2$.
+\item \emph{The obstruction.} The source $\Div(f\nabla\partial_tu_b)=\nabla f\cdot\nabla\partial_tu_b+f\Delta\partial_tu_b$ contains $\nabla f$. By the time decay, its contribution is $Cs^{-1/2}\int e^{2s\varphi(0)}(|\nabla f|^2+|f|^2)$, and $\int e^{2s\varphi(0)}|\nabla f|^2$ is \emph{not} controlled by the left-hand side.
+The potential problem has no such term: there the source $(q-p)\partial_tu_p$ is of order zero in the unknown, which is why \cite{BIMO2025} closes after Step~1.
+This is the structural obstruction for divergence-form main coefficients. It is \emph{not} the reason for the H\"older exponent in \cite{ImanuvilovYamamoto2003,Riahi2015}: both papers differentiate twice and handle $\nabla f$, and the exponent comes from the cut-off terms of Step~5 (see below).
+\item \emph{Second differentiation.} $w=\partial_t^2y$ solves $\partial_t^2w-\Div(a\nabla w)=\Div(f\nabla\partial_t^2u_b)$ with $w(0)=g$ and $\partial_tw(0)=\Div(f\nabla\partial_tu_b(0))=0$.
+Now the unknown is in $w(0)$ (even extension in $t$), and the energy at $t=0$ that must appear is $\int|\nabla(e^{s\varphi(0)}g)|^2$. This requires a \emph{potential-energy} version of Theorem~\ref{thm:BIMOkin}: \textbf{P2a}.
+In the smooth case this is \cite[(5.89)--(5.91)]{BellassouedYamamoto2017}: multiply the equation for $z=e^{s\varphi}\eta w$ by $2\partial_tz$, integrate over $\Omega\times(-T,0)$, and bound the result by the Carleman estimate. No positive power of $s$ is needed in front of the energy at $t=0$.
+\item \emph{$H^1$ first-order estimate.} Combine with
+$\int e^{2s\varphi(0)}(|\nabla f|^2+|f|^2)\le C\int|\nabla(e^{s\varphi(0)}g)|^2$ (piecewise gradients): \textbf{P2b}, the $H^1$ version of Proposition~\ref{prop:local}.
+In the smooth case this is \cite[Lemma~5.5]{BellassouedYamamoto2017}. Its proof applies the $L^2$ estimate to $f$ and to $\partial_jf$, and uses the Poincar\'e inequality for $e^{s\varphi(0)}g\in H^1_0$.
+\item \emph{Closing.} The source $\Div(f\nabla\partial_t^2u_b)$ contributes $C\int_{-T}^T\!\!\int e^{2s\varphi}(|\nabla f|^2+|f|^2)$. By the time decay of the weight (\cite[Lemma~5.3]{BellassouedYamamoto2017}; \cite[Prop.~2.1]{BIMO2025}) this is $o(1)\int e^{2s\varphi(0)}(|\nabla f|^2+|f|^2)$ as $s\to\infty$, and it is absorbed.
+The ball terms and the observation are handled as in \cite[\S3.3, (94)--(101)]{BIMO2025}.
+The time cut-off $\eta$ produces terms supported where $\varphi\le d_1$, bounded by $Ce^{2sd_1}\int(|w|^2+|\partial_tw|^2)$.
+\emph{H\"older versus Lipschitz.} If these terms are bounded by an a priori constant $M$, optimizing in $s$ gives a H\"older estimate; this is how \cite[\S3]{ImanuvilovYamamoto2003} and \cite[(1.14)]{Riahi2015} conclude.
+If instead the energy of $w$ is bounded by $C(\|\partial_\nu w\|+\|f\|_{H^1})$, using an observability inequality and energy estimates (\textbf{P2c}; \cite[(5.81)--(5.82)]{BellassouedYamamoto2017}), the term $Ce^{2sd_1}\|f\|_{H^1}^2$ is absorbed by $e^{2sd_0}\|f\|_{H^1}^2$, $d_0>d_1$. The result is then Lipschitz:
+$\|f\|_{H^1(\Omega_1)\oplus H^1(\Omega_2)}\le C\|\partial_\nu\partial_t^2y\|_{L^2((0,T)\times\Gamma_0)}$.
+Lipschitz stability for a principal term was first obtained in \cite{KlibanovYamamoto2006}, where the role of observability is played by an energy estimate using Dirichlet and Neumann data on the whole lateral boundary \cite[Lemma~2.3]{KlibanovYamamoto2006}. For the transmission problem, such an energy estimate only requires the interface terms to cancel, which they do by the transmission conditions. This gives an easy fallback for P2c if data on all of $\partial\Omega$ are allowed.
+\item \emph{Hypotheses used.} Observability for the transmission problem (\textbf{P2c}); the non-degeneracy $\nabla u_0\cdot\nabla\mu^{x_i}\ge c_0$ for both weights (\textbf{P3}); the regularity (H4) of P4, assumed as in \cite{BIMO2025}; the jump ratio fixed by Theorem~\ref{thmC}.
+\end{enumerate}
+In the smooth case \cite[Thm.~5.8]{BellassouedYamamoto2017}, Steps~3--5 close with exactly these powers of $s$: the energy at $t=0$ carries no power of $s$, and Lemma~5.5 there gives $s^2\int(|f|^2+|\nabla f|^2)e^{2s\varphi_0}$ on the left. The transmission version must reproduce the same balance. Theorem~\ref{thmA} now has the matching power $\tau^2$, and P2a as stated in Section~\ref{sec:planned} has no power of $s$; so the balance is reproduced provided P2b holds with $\tau^2$.
+
+\subsection{Planned results: precise targets}\label{sec:targets}
+
+\begin{proposition}[P2a, target: potential energy at $t=0$]\label{prop:P2a}
+Under the assumptions of Theorem~\ref{thm:BIMOcarl}, let $v$ satisfy the transmission conditions and $\partial_tv(0)=0$, and let $z=e^{s\varphi}v$. Then
+\[
+\int_\Omega a\,|\nabla z(0)|^2\dd x\le C\Big(\iint e^{2s\varphi}|L_qv|^2+s\iint_{(-T,T)\times\Gamma_0}e^{2s\varphi}|\partial_\nu v|^2\Big)+C\mathcal R(v).
+\]
+\end{proposition}
+\noindent\textbf{Assessment: moderate, probably easy.} In the smooth case this is the Third Step of the proof of \cite[Thm.~5.8]{BellassouedYamamoto2017}, (5.89)--(5.91): multiply the equation for $z$ (with the time cut-off) by $2\partial_tz$, integrate over $(-T,0)\times\Omega$, and bound the right-hand side by the Carleman estimate. No positive power of $s$ is lost.
+With transmission, the only new term is the interface term $-s\int_\Gamma c\,|z(0)|^2$ with $c=a_2(K-\gamma)\partial_{\nu_1}\mu_1$, which is non-negative by (A.3); see the discussion of P2a in Section~\ref{sec:planned}.
+(An earlier version of this target asked for $s^{1/2}\int e^{2s\varphi(0)}(a|\nabla v(0)|^2+s^2|v(0)|^2)$, by analogy with \cite[Cor.~2.5]{BIMO2025}. Together with Theorem~\ref{thmA} with the power $\tau^2$, the form above is sufficient, as in \cite{BellassouedYamamoto2017}.)
+
+\begin{proposition}[P2b, target: $H^1$ first-order estimate]\label{prop:P2b}
+Under the hypotheses of Proposition~\ref{prop:local}, with $u_i\in W^{3,\infty}(\Omega_i)$, $f_i\in H^2(\Omega_i)$, $f=\partial_\nu f=0$ on $\partial\Omega$, and with $g=\Div(f\nabla u)\in H^1(\Omega)$ and piecewise gradients of $f$:
+\[
+\tau^2\int_{\Omega\setminus B}\big(|\nabla f|^2+|f|^2\big)\e\le C\int_\Omega\big(|\nabla g|^2+\tau^2|g|^2\big)\e+C\tau^2\int_B\big(|\nabla f|^2+|f|^2\big)\e .
+\]
+\end{proposition}
+\noindent\textbf{Literature.} In the smooth case this is \cite[Lemma~5.5]{BellassouedYamamoto2017}, for $f\in H^2_0$ (the admissible class fixes $a$ and $\partial_\nu a$ on $\partial\Omega$). For piecewise smooth coefficients with $f=0$ near $\Gamma$ it is \cite[Lemma~3.1]{Riahi2015}. In both proofs the $L^2$ estimate is applied to each $\partial_jf$; with transmission this fails, because $\partial_jf$ satisfies no interface relation.
+
+\noindent\textbf{Assessment: involved.} Proposition~\ref{prop:first} applies to tangential derivatives $\partial_\tau f$: they satisfy $\partial_\tau f_1=K\partial_\tau f_2+f_2\partial_\tau K$ on $\Gamma$, and the flux relation can be differentiated tangentially, up to lower-order terms.
+The normal derivative satisfies no interface relation. Near $\Gamma$, however, the equation $g=\partial_\nu u\,\partial_\nu f+\nabla_\Gamma u\cdot\nabla_\Gamma f+f\Delta u$ gives $\partial_\nu f$ pointwise, since $\partial_\nu u\ge c>0$ there by Lemma~\ref{lem:nondeg}.
+Away from $\Gamma$, the argument of \cite[Lemma~5.5]{BellassouedYamamoto2017} applies to all derivatives.
+
+\begin{lemma}[P3, near the interface (2026)]\label{lem:u0near}
+Let $K\in C^2(\Gamma)$ be positive. There is a function $u_0$, piecewise $C^2$ in a neighbourhood $N$ of $\Gamma$, satisfying $u_{0,1}=u_{0,2}$ and $a_1\partial_{\nu_1}u_{0,1}+a_2\partial_{\nu_2}u_{0,2}=0$ on $\Gamma$ for every $a\in\mathcal A_K$, and such that $\nabla u_0\cdot\nabla\mu^{x_1}\ge c_0>0$ in $N$.
+\end{lemma}
+\begin{proof}
+Let $p$ be the Minkowski functional of $\Omega_1-x_1$, and $\pi(x)\in\Gamma$ the point on the ray from $x_1$ through $x$. Set $u_0=p^2$ in $\Omega_1\cap N$ and $u_0=1+K(\pi(x))\,(p^2-1)$ in $\Omega_2\cap N$.
+Both pieces equal $1$ on $\Gamma$. Since $\pi$ is constant along rays and $\nabla p^2$ is normal to $\Gamma$, on $\Gamma$ we have $\partial_{\nu_1}u_{0,2}=K\,\partial_{\nu_1}p^2$. Hence $a_1\partial_{\nu_1}u_{0,1}=a_2\partial_{\nu_1}u_{0,2}$ whenever $a_1/a_2=K$.
+On $\Gamma$, $\nabla u_{0,i}\cdot\nabla\mu_i$ equals $(\partial_{\nu_1}p^2)^2$ times $1$ (in $\Omega_1$) or $\gamma K$ (in $\Omega_2$), which is positive. By continuity it stays positive in a neighbourhood.
+\end{proof}
+\noindent\textbf{Remaining for P3: moderate.} The datum $u_0$ is \emph{not} tied to the weight, so the condition $K\equiv\gamma$ of Remark~\ref{rem:class} is not needed. What remains is the interior of $\Omega_1$, and the second weight.
+$u_0$ must satisfy $\nabla u_0\cdot\nabla\mu^{x_i}\ge c_0$ outside $B_\varepsilon(x_i)$ for $i=1,2$. Near $\Gamma$, both $\nabla\mu^{x_i}$ are normal with the same orientation, so Lemma~\ref{lem:u0near} works for both weights there.
+Inside $\Omega_1$, take $u_0$ close to $\mu^{x_2}$ near $x_1$ and to $\mu^{x_1}$ near $x_2$, and interpolate where $\nabla\mu^{x_1}\cdot\nabla\mu^{x_2}>0$ (a geometric check). Fallback: two measurements, one per weight, as in \cite{Riahi2015}, or several data $u_0^k$ with $\bigcap_k\{\nabla u_0^k\cdot\nabla\mu^{x_i}=0\}=\emptyset$, as in \cite[Cor.~5.1, (5.74)]{BellassouedYamamoto2017}.
+
+\noindent\textbf{P4 (regularity).} \emph{Option 1:} assume it, as \cite[Thm.~1.4]{BIMO2025} assumes $u\in H^1(0,T;L^\infty)$.
+\emph{Option 2:} prove it. The functions $\partial_t^ku$ solve the same transmission problem, so energy estimates (with compatibility conditions) give time regularity. At fixed $t$, elliptic transmission regularity for $\Div(a\nabla u)=\partial_t^2u-h$ gives space regularity. \textbf{Effort: moderate.}
+
+\subsection{Roadmap}
+\begin{enumerate}[nosep]
+\item Done: \cite{Riahi2015}, \cite{ImanuvilovYamamoto2003} and \cite[\S5.6]{BellassouedYamamoto2017} read; the plan follows \cite[Thm.~5.8]{BellassouedYamamoto2017}. \cite{BGL2007} and \cite{KlibanovYamamoto2006} also read (no analogue of Proposition~\ref{prop:first} in either). Remaining: a precise statement of observability for variable jumps (P2c), or the fallback with full lateral data.
+\item P2a: potential-energy Carleman estimate (moderate; adaptation of \cite[Cor.~2.5]{BIMO2025}).
+\item P2b: $H^1$ first-order estimate (involved; main difficulty).
+\item P3: global construction of $u_0$ for two weights (moderate).
+\item Assembly following \cite[\S3]{BIMO2025}, with P4 as a hypothesis.
+\end{enumerate}
+
+%===========================================================================
+\section{Planned sections that were never written}\label{sec:outline}
+\src{T13 ownwork.tex, Contraejemplos.tex, Background.tex; N16 \S\S2--3}
+The draft outlines contain the following headings, with no content or only a one-line comment. They are kept as a record of the intended scope.
+\begin{enumerate}[nosep]
+\item \emph{Existence and uniqueness for the direct transmission problem}, including the compatibility conditions in existence theorems with discontinuous coefficients.
+\item \emph{Energy estimates.} Comment in the draft: ``modulo comments on regularity this is easy''.
+\item \emph{Statement of the inverse problem; state of the art for hyperbolic inverse problems and the available Carleman estimates;
+the relation between inverse problems and control through Carleman estimates.}
+\item \emph{Existence and uniqueness for the inverse problem.} Comment: uniqueness follows from Tataru's unique continuation; it is usually proved together
+with stability via Carleman estimates, but stability is not required.
+\item \emph{Inverse problems for the wave equation: linear vs.\ nonlinear; single observation} (recovering initial conditions; recovering sources;
+marked ``not important, only comments''); \emph{multiple observations}.
+\item \emph{Discussion of the hypotheses of the stability results; counterexamples.} Subheadings: the hypotheses from the observability viewpoint;
+counterexamples for a convex obstacle with trapped waves; Gaussian beams \cite{MaciaZuazua2002}; similarities and differences between observability (control) and the inverse problem.
+\end{enumerate}
+Item 6 is relevant for justifying the geometric and jump hypotheses (convex or star-shaped $\Omega_1$, $a_1>a_2$): see \cite{Lions1988} for sufficiency,
+\cite{MaciaZuazua2002,CastroZuazua2002,Filippas2023} for the failure of observability or the optimality of logarithmic unique continuation without them, and \cite{EIMO2026} for interfaces meeting the boundary.
+
+%===========================================================================
+%===========================================================================
+\appendix
+\section{The transmission formulation}\label{app:transmission}
+\src{T13 Background.tex; N16 \S2.1.1}
+We use the notation of Section~\ref{sec:transmission}. Take $V=H^1_0(\Omega)$ (Dirichlet) or $V=H^1(\Omega)$ (Neumann). Then $u$ is a weak solution of \eqref{eq:general} if
+$u(t)\in V$ and, for a.e.\ $t$,
+\begin{equation}\label{eq:weak}
+\int_\Omega \partial_t^2u\, v\dd x+\int_\Omega\sum_{j,k}a_{jk}\,\partial_k u\,\partial_j v\dd x=\int_\Omega f v\dd x\qquad\forall v\in V.
+\end{equation}
+
+\begin{lemma}\label{lem:equiv}
+Let $u$ be a weak solution with $u_i=u|_{\Omega_i}\in H^2(\Omega_i)$ for a.e.\ $t$. Then $u$ satisfies \eqref{eq:weak} if and only if it solves the transmission system \eqref{eq:transmission}, with the same initial conditions.
+\end{lemma}
+\begin{proof}
+Splitting \eqref{eq:weak} and integrating by parts in each $\Omega_i$ gives
+\begin{align*}
+0&=\int_{\Omega_1}\Big[\partial_t^2u_1-\sum_{j,k}\partial_j\big(a_{jk}\partial_k u_1\big)-f\Big]v\dd x
+ +\int_{\Omega_2}\Big[\partial_t^2u_2-\sum_{j,k}\partial_j\big(a_{jk}\partial_k u_2\big)-f\Big]v\dd x\\
+&\quad+\int_\Gamma\Big(\partial^{(1)}_{\nu_A}u_1+\partial^{(2)}_{\nu_A}u_2\Big)v\dd\sigma
++\int_{\partial\Omega}\partial_{\nu_A}u_2\, v\dd\sigma .
+\end{align*}
+The last integral vanishes: $v=0$ on $\partial\Omega$ in the Dirichlet case, and $\partial_{\nu_A}u=0$ there in the Neumann case.
+Taking $v\in C_c^\infty(\Omega_i)$ gives the equation in each subdomain. Then taking arbitrary $v\in V$ gives the flux condition on $\Gamma$.
+The condition $u_1=u_2$ on $\Gamma$ holds because $u(t)\in H^1(\Omega)$.
+Conversely, if $u$ solves \eqref{eq:transmission}, the same computation read backwards gives \eqref{eq:weak}.
+\end{proof}
+
+\begin{thebibliography}{99}\small
+
+\bibitem{AlessandriniVessella2005} G.~Alessandrini, S.~Vessella, Lipschitz stability for the inverse conductivity problem, \emph{Adv. in Appl. Math.} 35 (2005), 207--241. (To be checked.)
+
+\bibitem{BIMO2025} L.~Baudouin, A.~Imba, A.~Mercado, A.~Osses, Lipschitz stability of an inverse problem of transmission waves with variable jumps,
+\emph{Inverse Problems} 41 (2025), 045007; arXiv:2409.06260.
+
+\bibitem{BMO2007} L.~Baudouin, A.~Mercado, A.~Osses, A global Carleman estimate in a transmission wave equation and application to a one-measurement inverse problem,
+\emph{Inverse Problems} 23 (2007), 257--278.
+
+\bibitem{BaudouinMercado2008} L.~Baudouin, A.~Mercado, An inverse problem for Schr\"odinger equations with discontinuous main coefficient, \emph{Appl. Anal.} 87 (2008), 1145--1165.
+
+\bibitem{BCCM2014} L.~Baudouin, E.~Cerpa, E.~Cr\'epeau, A.~Mercado, On the determination of the principal coefficient from boundary measurements in a KdV equation, \emph{J. Inverse Ill-Posed Probl.} 22 (2014), doi:10.1515/jip-2013-0015.
+
+\bibitem{BdBCV2023} L.~Baudouin, M.~de~Buhan, E.~Cr\'epeau, J.~Valein, Carleman-based reconstruction algorithm on a wave network, preprint HAL-04361363 (2023).
+
+\bibitem{BdBEO2021} L.~Baudouin, M.~de~Buhan, S.~Ervedoza, A.~Osses, Carleman-based reconstruction algorithm for waves, \emph{SIAM J. Numer. Anal.} 59 (2021), 998--1039.
+
+\bibitem{BdBE2017} L.~Baudouin, M.~de~Buhan, S.~Ervedoza, Convergent algorithm based on Carleman estimates for the recovery of a potential in the wave equation, \emph{SIAM J. Numer. Anal.} 55 (2017), 1578--1613.
+
+\bibitem{BdBE2013} L.~Baudouin, M.~de~Buhan, S.~Ervedoza, Global Carleman estimates for waves and applications,
+\emph{Comm. Partial Differential Equations} 38 (2013), 823--859.
+
+\bibitem{BGM2022} L.~Baudouin, P.~Godoy, A.~Mercado, Carleman estimates for the wave equation in heterogeneous media with non-convex interface,
+\emph{J. Differential Equations} 311 (2022), 1--28.
+
+\bibitem{Bellassoued2004log} M.~Bellassoued, Global logarithmic stability in inverse hyperbolic problem by arbitrary boundary observation,
+\emph{Inverse Problems} 20 (2004), 1033--1052.
+
+\bibitem{BellassouedYamamoto2017} M.~Bellassoued, M.~Yamamoto, \emph{Carleman Estimates and Applications to Inverse Problems for Hyperbolic Systems}, Springer, Tokyo, 2017.
+
+\bibitem{BY2008} M.~Bellassoued, M.~Yamamoto, Determination of a coefficient in the wave equation with a single measurement, \emph{Appl. Anal.} 87 (2008), 901--920.
+
+\bibitem{BY2006} M.~Bellassoued, M.~Yamamoto, Logarithmic stability in determination of a coefficient in an acoustic equation by arbitrary boundary observation, \emph{J. Math. Pures Appl.} 85 (2006), 193--224.
+
+\bibitem{Bellassoued2004} M.~Bellassoued, Uniqueness and stability in determining the speed of propagation of second-order hyperbolic equation with variable coefficients,
+\emph{Appl. Anal.} 83 (2004), 983--1014.
+
+\bibitem{BGL2007} A.~Benabdallah, P.~Gaitan, J.~Le~Rousseau, Stability of discontinuous diffusion coefficients and initial conditions in an inverse problem for the heat equation, \emph{SIAM J. Control Optim.} 46 (2007), 1849--1881.
+
+\bibitem{BDLR2006} A.~Benabdallah, Y.~Dermenjian, J.~Le~Rousseau, Carleman estimates for the one-dimensional heat equation with a discontinuous coefficient, and applications, \emph{C. R. M\'ecanique} 334 (2006), 582--586.
+
+\bibitem{BdHFV2015} E.~Beretta, M.~V.~de~Hoop, E.~Francini, S.~Vessella, Stable determination of polyhedral interfaces from boundary data for the Helmholtz equation, \emph{Comm. Partial Differential Equations} 40 (2015), 1365--1392.
+
+\bibitem{BdHFS2016} E.~Beretta, M.~V.~de~Hoop, F.~Faucher, O.~Scherzer, Inverse boundary value problem for the Helmholtz equation: quantitative conditional Lipschitz stability estimates, \emph{SIAM J. Math. Anal.} 48 (2016), 3962--3983.
+
+\bibitem{BukhgeimKlibanov1981} A.~L.~Bukhgeim, M.~V.~Klibanov, Global uniqueness of a class of multidimensional inverse problems,
+\emph{Soviet Math. Dokl.} 24 (1982), 244--247.
+
+\bibitem{BurmanPreussBeeck2025} E.~Burman, J.~Preuss, T.~Beeck, Unique continuation for the wave equation in media with a jump discontinuity, arXiv:2509.13108 (2025). (Title to be checked.)
+
+\bibitem{BDLR2024} N.~Burq, B.~Dehman, J.~Le~Rousseau, Measure propagation along a $C^0$-vector field and wave controllability on a rough compact manifold, \emph{Anal. PDE} 17 (2024), 2683--2717.
+
+\bibitem{CastroZuazua2002} C.~Castro, E.~Zuazua, Concentration and lack of observability of waves in highly heterogeneous media, \emph{Arch. Ration. Mech. Anal.} 164 (2002), 39--72. (Pages to be checked.)
+
+\bibitem{DehmanErvedoza2017} B.~Dehman, S.~Ervedoza, Observability estimates for the wave equation with rough coefficients, \emph{C. R. Math. Acad. Sci. Paris} 355 (2017), 499--514.
+
+\bibitem{DOP2002} A.~Doubova, A.~Osses, J.-P.~Puel, Exact controllability to trajectories for semilinear heat equations with discontinuous diffusion coefficients, \emph{ESAIM Control Optim. Calc. Var.} 8 (2002), 621--661.
+
+\bibitem{EIMO2026} S.~Ervedoza, A.~Imba, A.~Mercado, A.~Osses, Observability of wave and plate equations with rough coefficients and interfaces: a multiplier approach,
+arXiv:2608.00912 (2026).
+
+\bibitem{Filippas2022} S.~Filippas, Quantitative unique continuation for wave operators with a jump discontinuity across an interface and applications to approximate control, arXiv:2210.04634 (2022).
+
+\bibitem{Filippas2023} S.~Filippas, Whispering gallery modes for a transmission problem, \emph{ESAIM Control Optim. Calc. Var.} 29 (2023), 75.
+
+\bibitem{Fu2006} X.~Fu, A weighted identity for partial differential operators of second order and its applications,
+\emph{C. R. Math. Acad. Sci. Paris} 342 (2006), 579--584.
+
+\bibitem{FuYongZhang2007} X.~Fu, J.~Yong, X.~Zhang, Exact controllability for multidimensional semilinear hyperbolic equations,
+\emph{SIAM J. Control Optim.} 46 (2007), 1578--1614.
+
+\bibitem{FursikovImanuvilov1996} A.~V.~Fursikov, O.~Yu.~Imanuvilov, \emph{Controllability of Evolution Equations}, Lecture Notes Series 34, Seoul National University, 1996. (Bibliographic data to be checked.)
+
+\bibitem{Gagnon2023} L.~Gagnon, Sufficient conditions for the controllability of wave equations with a transmission condition at the interface, \emph{ESAIM Control Optim. Calc. Var.} 29 (2023), 51.
+
+\bibitem{ImanuvilovYamamoto2001CPDE} O.~Yu.~Imanuvilov, M.~Yamamoto, Global uniqueness and stability in determining coefficients of wave equations,
+\emph{Comm. Partial Differential Equations} 26 (2001), 1409--1425.
+
+\bibitem{ImanuvilovYamamoto2001IP} O.~Yu.~Imanuvilov, M.~Yamamoto, Global Lipschitz stability in an inverse hyperbolic problem by interior observations,
+\emph{Inverse Problems} 17 (2001), 717--728.
+
+\bibitem{Hormander1963} L.~H\"ormander, \emph{Linear Partial Differential Operators}, Springer, Berlin, 1963.
+
+\bibitem{Imanuvilov2002} O.~Yu.~Imanuvilov, On Carleman estimates for hyperbolic equations, \emph{Asymptot. Anal.} 32 (2002), 185--220.
+
+\bibitem{ImanuvilovYamamoto2003} O.~Yu.~Imanuvilov, M.~Yamamoto, Determination of a coefficient in an acoustic equation with a single measurement,
+\emph{Inverse Problems} 19 (2003), 157--171.
+
+\bibitem{JiangZhang2023} Z.~Jiang, W.~Zhang, Stability of inverse source problem for a transmission wave equation with multiple interfaces of discontinuity, \emph{ESAIM Control Optim. Calc. Var.} 29 (2023), 38.
+
+\bibitem{KlibanovTimonov2004} M.~V.~Klibanov, A.~Timonov, \emph{Carleman Estimates for Coefficient Inverse Problems and Numerical Applications}, VSP, Utrecht, 2004.
+
+\bibitem{Klibanov1992} M.~V.~Klibanov, Inverse problems and Carleman estimates, \emph{Inverse Problems} 8 (1992), 575--596.
+
+\bibitem{KlibanovLi2021} M.~V.~Klibanov, J.~Li, \emph{Inverse Problems and Carleman Estimates: Global Uniqueness, Global Convergence and Experimental Data}, De Gruyter, 2021.
+
+\bibitem{KlibanovMalinsky1991} M.~V.~Klibanov, J.~Malinsky, Newton--Kantorovich method for three-dimensional potential inverse scattering problem and stability of the
+hyperbolic Cauchy problem with time-dependent data, \emph{Inverse Problems} 7 (1991), 577--596.
+
+\bibitem{KlibanovYamamoto2006} M.~V.~Klibanov, M.~Yamamoto, Lipschitz stability of an inverse problem for an acoustic equation, \emph{Appl. Anal.} 85 (2006), 515--538.
+
+\bibitem{LLT1986} I.~Lasiecka, J.-L.~Lions, R.~Triggiani, Nonhomogeneous boundary value problems for second order hyperbolic operators, \emph{J. Math. Pures Appl.} 65 (1986), 149--192.
+
+\bibitem{LRR2010} J.~Le~Rousseau, L.~Robbiano, Carleman estimate for elliptic operators with coefficients with jumps at an interface in arbitrary dimension and application to the null controllability of linear parabolic equations, \emph{Arch. Ration. Mech. Anal.} 195 (2010), 953--990.
+
+\bibitem{LRR2011} J.~Le~Rousseau, L.~Robbiano, Local and global Carleman estimates for parabolic operators with coefficients with jumps at interfaces, \emph{Invent. Math.} 183 (2011), 245--336.
+
+\bibitem{LRL2013} J.~Le~Rousseau, N.~Lerner, Carleman estimates for anisotropic elliptic operators with jumps at an interface, \emph{Anal. PDE} 6 (2013), 1601--1648.
+
+\bibitem{Lions1988} J.-L.~Lions, \emph{Contr\^olabilit\'e exacte, perturbations et stabilisation de syst\`emes distribu\'es}, Tome 1, Masson, Paris, 1988.
+
+\bibitem{Loyola2025} C.~Loyola, Carleman estimates for the Korteweg--de Vries equation with piecewise constant main coefficient, arXiv:2505.07264 (2025).
+
+\bibitem{MaZhai2026} S.~Ma, Q.~Zhai, Lipschitz stability in the simultaneous recovery of wave speed and initial source, arXiv:2609.30767 (2026).
+
+\bibitem{MaciaZuazua2002} F.~Maci\`a, E.~Zuazua, On the lack of controllability of wave equations: a Gaussian beam approach,
+\emph{Asymptot. Anal.} 32 (2002), 1--26.
+
+\bibitem{Mercado2024} A.~Mercado, An inverse problem for a transmission wave equation with a flat interface in $\R^n$, \emph{Inverse Problems} 40 (2024), 055012.
+
+\bibitem{Mercado2025} A.~Mercado-Saucedo, Inverse problems for a wave equation with an interface, in \emph{Inverse Problems: Modelling and Simulation},
+Trends in Mathematics 11, Birkh\"auser, 2025, 217--222.
+
+\bibitem{PuelYamamoto1997} J.-P.~Puel, M.~Yamamoto, Generic well-posedness in a multidimensional hyperbolic inverse problem,
+\emph{J. Inverse Ill-Posed Probl.} 5 (1997), 55--83.
+
+\bibitem{PuelYamamoto1996} J.-P.~Puel, M.~Yamamoto, On a global estimate in a linear inverse hyperbolic problem, \emph{Inverse Problems} 12 (1996), 995--1002.
+
+\bibitem{Riahi2015} B.~Riahi, Stability estimate in determination of a coefficient in transmission wave equation by boundary observation,
+\emph{Appl. Anal.} 94 (2015), 2478--2516.
+
+\bibitem{Stolk2000} C.~C.~Stolk, \emph{On the modeling and inversion of seismic data}, PhD thesis, Utrecht University, 2000.
+
+\bibitem{Tataru1996} D.~Tataru, Carleman estimates and unique continuation for solutions to boundary value problems,
+\emph{J. Math. Pures Appl.} 75 (1996), 367--408.
+
+\bibitem{Yamamoto1999} M.~Yamamoto, Uniqueness and stability in multidimensional hyperbolic inverse problems,
+\emph{J. Math. Pures Appl.} 78 (1999), 65--98.
+
+\bibitem{ZhaoZhang2023} Z.~Zhao, W.~Zhang, An inverse problem for the transmission wave equation with Kelvin--Voigt damping, \emph{Appl. Anal.} 102 (2023), 3710--3732.
+
+\end{thebibliography}
+
+\end{document}
